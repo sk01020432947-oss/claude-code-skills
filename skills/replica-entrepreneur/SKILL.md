@@ -11,6 +11,8 @@ description: >-
   "how do I position this", "make it sellable", or after /replica-diff.
 ---
 
+> 참고: replica-build·replica-test·replica-architect·replica-brand·replica-launch·replica-design은 이 맥에 설치돼 있지 않다. 그 단계가 나오면 구현 계획은 `appbuild-plan`, 화면 복제는 `clone-website`로 넘기고 나머지는 이 세션에서 직접 한다.
+
 # replica-entrepreneur
 
 A straight copy of an app has no reason to exist. This skill finds the reason:

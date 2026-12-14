@@ -91,7 +91,7 @@ description: >
 ### 3단계 — HTML 생성
 
 ```bash
-python scripts/build_prompter_html.py \
+python3 scripts/build_prompter_html.py \
   --input sermon.json \
   --out "설교프롬프터_[제목].html"
 ```

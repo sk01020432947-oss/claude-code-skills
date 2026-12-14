@@ -15,7 +15,7 @@ by explicit `--vault`, `CLAUDE_OBSIDIAN_VAULT`, workspace config, then
 current-directory discovery. Never select the plugin/product root.
 
 ```bash
-PRODUCT_ROOT=/absolute/path/to/installed/claude-obsidian
+PRODUCT_ROOT=/Users/kbg1023/DEV/claude-obsidian
 CORE="$PRODUCT_ROOT/scripts/claude-obsidian.py"
 test -f "$CORE"
 ```

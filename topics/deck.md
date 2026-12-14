@@ -1,4 +1,4 @@
-# 발표자료·슬라이드 (40개)
+# 발표자료·슬라이드 (41개)
 
 ## 설치
 
@@ -11,7 +11,7 @@ https://github.com/sk01020432947-oss/claude-code-skills/blob/main/topics/deck.md
 클로드가 할 일: 아래 명령으로 이 주제의 스킬 폴더만 내려받아 `~/.claude/skills/`에 복사한다(Windows는 `%USERPROFILE%\.claude\skills\`). 같은 이름의 스킬이 이미 있으면 덮어쓰지 않는다. 끝나면 설치한 스킬 수를 알려 주고 Claude Code를 다시 시작하라고 안내한다.
 
 ```bash
-rm -rf /tmp/ccs-deck && git clone --depth 1 --filter=blob:none --sparse https://github.com/sk01020432947-oss/claude-code-skills.git /tmp/ccs-deck && cd /tmp/ccs-deck && git sparse-checkout set skills/airbnb-deck skills/apple-deck skills/biz-infographic-deck skills/blueprint-deck skills/bmw-m-deck skills/boneun-deck skills/claude-ppt skills/darkdoc-deck skills/dell96-deck skills/doodle-deck skills/editorial-mono-deck skills/figma-deck skills/genie-deck skills/ibm-deck 'skills/kbg-발표자료' 'skills/kbg-발표자료(1)' 'skills/kbg-발표자료(영상)' 'skills/kbg-발표자료-1' 'skills/kbg-발표자료-2' 'skills/kbg-발표자료-3' 'skills/kbg-발표자료-4' 'skills/kbg-발표자료-5' skills/linear-deck skills/monoline-deck skills/my-ppt skills/native-enhance-pptx skills/nike-deck skills/nintendo01-deck skills/notion-deck skills/ppt-maestro skills/ppt-master skills/ppt-master-v6 skills/ppt-template-fill skills/pptx-posters skills/sketch-deck skills/spotify-deck skills/starbucks-deck skills/stepwire-deck skills/stripe-deck skills/wired-deck && mkdir -p ~/.claude/skills && cp -Rn skills/. ~/.claude/skills/; ls skills | wc -l
+rm -rf /tmp/ccs-deck && git clone --depth 1 --filter=blob:none --sparse https://github.com/sk01020432947-oss/claude-code-skills.git /tmp/ccs-deck && cd /tmp/ccs-deck && git sparse-checkout set skills/airbnb-deck skills/apple-deck skills/biz-infographic-deck skills/blueprint-deck skills/bmw-m-deck skills/boneun-deck skills/claude-ppt skills/darkdoc-deck skills/dell96-deck skills/doodle-deck skills/editorial-mono-deck skills/figma-deck skills/genie-deck skills/ibm-deck 'skills/kbg-발표자료' 'skills/kbg-발표자료(1)' 'skills/kbg-발표자료(2)' 'skills/kbg-발표자료(영상)' 'skills/kbg-발표자료-1' 'skills/kbg-발표자료-2' 'skills/kbg-발표자료-3' 'skills/kbg-발표자료-4' 'skills/kbg-발표자료-5' skills/linear-deck skills/monoline-deck skills/my-ppt skills/native-enhance-pptx skills/nike-deck skills/nintendo01-deck skills/notion-deck skills/ppt-maestro skills/ppt-master skills/ppt-master-v6 skills/ppt-template-fill skills/pptx-posters skills/sketch-deck skills/spotify-deck skills/starbucks-deck skills/stepwire-deck skills/stripe-deck skills/wired-deck && mkdir -p ~/.claude/skills && cp -Rn skills/. ~/.claude/skills/; ls skills | wc -l
 ```
 
 외부 오픈소스에서 온 스킬은 각 `SKILL.md`의 license·저자 표기를 따릅니다.
@@ -36,6 +36,7 @@ rm -rf /tmp/ccs-deck && git clone --depth 1 --filter=blob:none --sparse https://
 | [ibm-deck](../skills/ibm-deck) | 원고/자료를 주면 "기업 그리드형 발표자료"(HTML 덱)를 자동 생성. IBM Carbon 디자인 시스템 재현 — 순백 캔버스 + 차콜(#161616) 타입 + IBM 블루(#0f62fe) 단일 악센트 + 모든 모서리 0px 각진 형태 + 16컬럼  | 기업 그리드형 발표자료·IBM 스타일·Carbon 디자인 |
 | [kbg-발표자료](../skills/kbg-발표자료) | kbg 발표자료 선택 라우터. 유튜브 혼잡스(@honjobs) 채널 발표 영상의 화면 문법을 실측해 만든 5가지 HTML 모션 발표자료(1 클린 도식, 2 라인아트 내레이션, 3 손글씨 한 장 지도, 4 데스크톱 창 타임라인, 5 보드게임 로드맵) 가 | kbg 발표자료·kbg-발표자료·/kbg-발표자료 |
 | [kbg-발표자료(1)](../skills/kbg-발표자료(1)) | kbg-발표자료(1). 코드팩토리 영상 「Laya 진짜 추천합니다」(youtu.be/ZktfWXfOwIY)의 발표 화면 스타일을 추출한 HTML 모션 덱. 오프화이트 캔버스(#F3F1E9) 위에 앱 아이콘형 다크/라이트 타일 노드, 헤어라인 연결선과  | Laya 진짜 추천합니다·kbg-발표자료(1)·kbg 발표자료(1) |
+| [kbg-발표자료(2)](../skills/kbg-발표자료(2)) | kbg-발표자료(2). 구글 AI Studio 첫 화면의 데이터 대시보드 카드(folio) 디자인을 실측해 만든 '폴리오' HTML 발표자료. 화면 하나에 글과 차트를 나란히 놓는 편집 지면형, 직각·1px 선·보라 띠, 차트 11종(단위 격자, 구성 | kbg-발표자료(2)·kbg 발표자료(2)·폴리오 스타일 발표자료 |
 | [kbg-발표자료(영상)](../skills/kbg-발표자료(영상)) | kbg-발표자료(영상). 바이브랩스 영상 「녹음/녹화/편집/모션 그래픽까지 클로드 코드에게 완전히 맡겨봤습니다」(youtu.be/C-rzmH3571c)의 영상 제작 방식과 화면 스타일을 추출한 발표 영상 스킬. 크림 캔버스(#F2EEE7)·네이비 터미 | 녹음/녹화/편집/모션 그래픽까지 클로드 코드에게 완전히 맡겨봤습니다·kbg-발표자료(영상)·kbg 발표 영상 |
 | [kbg-발표자료-1](../skills/kbg-발표자료-1) | kbg 발표자료 1 — 클린 도식형. 혼잡스(@honjobs) 개념 설명 영상의 화면 문법을 실측한 HTML 모션 덱. 순백 바탕, 검정 굵은 고딕(Pretendard 800), 검은 2.5px 테두리의 둥근 박스 도식과 화살표, 빨강·파랑 단일 강조 | kbg 발표자료 1·kbg-발표자료-1·/kbg-발표자료-1 |
 | [kbg-발표자료-2](../skills/kbg-발표자료-2) | kbg 발표자료 2 — 라인아트 내레이션형. 혼잡스(@honjobs) 이야기형 영상의 화면 문법을 실측한 HTML 모션 덱. 흰 바탕에 거친 손그림 선의 인물(흰 셔츠·검은 넥타이 내레이터)·로봇·노트북·책 라인아트, 화면 위쪽 큰 자막(52px)과  | kbg 발표자료 2·kbg-발표자료-2·/kbg-발표자료-2 |

@@ -70,6 +70,15 @@ python3 ~/.claude/skills/opus-motion-playbook/scripts/build.py
 ```
 → `references/principles.md`와 정본 HTML `~/Desktop/cysjavis/모션그래픽/오퍼스_모션원리_도감.html`을 다시 만든다. 아티팩트는 기록된 URL로 재발행한다(새 URL 금지): https://claude.ai/artifact/P4zvd5bBFCPi2Un7YgeUHB
 
+## 렌더·소리 실무 보충 (motion-design에서 옮김, 2026-12-14)
+
+- **캡처 정리**: 스크린샷 전에 `document.fonts.ready`를 기다리고, `document.getAnimations()`를 멈추고 CSS transition을 끈다. `seek(t)` 뒤에는 `requestAnimationFrame` 두 번을 기다린 다음 찍는다. 헤드리스 WebGL이 검게 나오면 SwiftShader/ANGLE 플래그(맥 GPU는 `--use-angle=metal`).
+- **서브프레임 블러**: 프레임당 N장을 찍어 ffmpeg `tmix`로 섞는다. 빠른 움직임 6~8장(4장은 잔상), 셔터 0.5(180°). 가장 빠른 요소의 px/프레임으로 정한다 — 정지 1장, 20px 이하 4장, 그 이상 `ceil(px/5)`(최대 64). 하드 컷을 넘어 섞지 않고, 읽어야 하는 글자는 블러하지 않는다. 정지 글자는 2배 슈퍼샘플이 더 싸다.
+- **분할 병렬 렌더**: 25초가 넘으면 3구간으로 나눠 동시에 렌더하고 concat 한다(55초 기준 약 55분 → 20분). 버전마다 서브프레임 폴더를 따로 쓰고, 고친 구간만 다시 렌더한다. 마스터 전에 960×540·30fps 초안으로 박자를 먼저 본다.
+- **음원 드롭 찾기**: 자동 박자 격자를 믿지 않는다. 마디별 저역/전대역 에너지로 뛰는 마디를 찾고, 그 주변을 20~50ms 창으로 좁힌다. 곡 시작점 = 곡의 드롭 시각 − 영상의 드롭 시각.
+- **효과음 위치**: 효과음은 파일의 실측 피크(|s| 최댓값)를 화면 사건에 맞춘다. 게인 0.04~0.3, 꼬리는 페이드, 타자음은 글자 등장 리듬과 같게. 마지막에 2패스 loudnorm −14 LUFS.
+- **최종 인코딩**: `scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p`, libx264 crf 16, AAC 256k, `+faststart`.
+
 ## 지킬 것
 
 - 통계 수치는 출처 있는 값만. 없으면 화면에 "예시".

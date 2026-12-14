@@ -15,7 +15,7 @@ description: Use when needing Knowledge Manager 링크 감사 스킬. Obsidian v
 `Obsidian.com` CLI 명령은 **읽지 말고 무시한다** — 이 PC에 CLI는 설치돼 있지 않다.
 
 ```bash
-python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
+python3 "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
   --vault "/Users/kbg1023/obsidian/Obsidian 2025" --top 25
 ```
 
@@ -138,7 +138,7 @@ python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
 
 ```bash
 # 고아 하나하나의 연결 후보를 스크립트가 점수와 근거까지 뽑아 준다
-python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
+python3 "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
   --vault "/Users/kbg1023/obsidian/Obsidian 2025" --note "고아노트제목"
 ```
 

@@ -12,6 +12,8 @@ description: 원고/자료를 주면 "스텝 파이프라인 해설 발표자료
 > neonwire는 **인과 한 줄**(닿는다/막힌다/꺾인다)을 선 하나로 그리고,
 > stepwire는 **과정 전체**(1단계→2단계→…)를 스텝퍼 크롬과 데이터 구조 다이어그램으로 뜯는다.
 > "왜"를 말하면 neonwire, "어떻게"를 말하면 stepwire다.
+>
+> neonwire-deck은 이 맥에 설치돼 있지 않다. 아래에서 "neonwire와 같다"는 대목은 이 폴더의 `template.html` 값이 기준이다.
 
 출처: `youtube.com/watch?v=TuL1wwsk4Fo` (바이브랩스, PixelRAG 해설) 프레임 픽셀 실측.
 

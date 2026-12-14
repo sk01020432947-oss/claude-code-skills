@@ -43,10 +43,10 @@ metadata:
 
 ## Examples
 
-    python -X utf8 skills\\g2b-bid-search\\scripts\\run_g2b_bid_search.py search --query "인공지능" --text
-    python -X utf8 skills\\g2b-bid-search\\scripts\\run_g2b_bid_search.py search --query "정보화" --kind service --days 14 --text
-    python -X utf8 skills\\g2b-bid-search\\scripts\\run_g2b_bid_search.py search --query "서버" --kind all --limit 10 --json
-    python -X utf8 skills\\g2b-bid-search\\scripts\\run_g2b_bid_search.py search --query "AI" --dry-run
+    python3 ~/.claude/skills/g2b-bid-search/scripts/run_g2b_bid_search.py search --query "인공지능" --text
+    python3 ~/.claude/skills/g2b-bid-search/scripts/run_g2b_bid_search.py search --query "정보화" --kind service --days 14 --text
+    python3 ~/.claude/skills/g2b-bid-search/scripts/run_g2b_bid_search.py search --query "서버" --kind all --limit 10 --json
+    python3 ~/.claude/skills/g2b-bid-search/scripts/run_g2b_bid_search.py search --query "AI" --dry-run
 
 상세 API 필드와 출력 기준은 references/g2b-bid-api.md를 참고한다.
 

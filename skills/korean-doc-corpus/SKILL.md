@@ -10,7 +10,7 @@ description: >
   관보·고시 일괄 파싱 / 여러 포맷 통일 마크다운 / 폴더 통째로 md 변환 / 한글파일 일괄 변환 /
   HanMark처럼 변환".
   ★충돌 방지(중요): 단일 HWP/HWPX **파싱**은 `read-hwp`(kordoc), **편집**은 `rhwp-edit`,
-  HWPX **보고서 양식 작성**은 `hwpx-mouseco`, 공공데이터셋 **검색**은 `public-data-finder`를
+  HWPX **보고서 양식 작성**은 `hwpx-mouseco`, 공공데이터셋 **검색**은 `public-data-lens` MCP를
   쓴다 — 이 스킬은 그 도구들을 *대체하지 않고 호출*하는 상위 오케스트레이터·방법론이다.
 ---
 
@@ -24,7 +24,7 @@ description: >
 - **스캔본 PDF**(이미지 PDF)라 OCR 후 **깨진 글자·표 손상**을 보정해야 할 때.
 - 만든 마크다운을 **RAG/검색/비교**에 쓰려고 frontmatter 메타·인덱스가 필요할 때.
 - **쓰지 말아야 할 때(위임)**: 파일 1개 단순 파싱=`read-hwp`(HWP/HWPX)·직접 pdfplumber(텍스트 PDF);
-  HWP 내용 수정=`rhwp-edit`; HWPX 보고서 신규 작성=`hwpx-mouseco`; 데이터셋 찾기=`public-data-finder`.
+  HWP 내용 수정=`rhwp-edit`; HWPX 보고서 신규 작성=`hwpx-mouseco`; 데이터셋 찾기=`public-data-lens` MCP.
   이 스킬은 "여러 포맷을 하나의 코퍼스로 수렴 + 스캔 OCR 보정 + 인덱싱"이 필요할 때만.
 
 ## 0) 빠른 길 — 폴더 일괄 변환 (HanMark 대체)

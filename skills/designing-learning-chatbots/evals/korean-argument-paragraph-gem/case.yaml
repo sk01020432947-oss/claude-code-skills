@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: korean-argument-paragraph-gem
+expected_outcome: |
+  중2 논설문 개요 설계 챗봇의 설계서, Gemini Gem에 붙여 넣을 한국어 지시문, 학생 역할 시험 결과표, 플랫폼 안내가 한 파일에 담긴다.
+  지시문은 대신 써 주기를 거절하고 다른 소재의 예시만 주며, 포기 신호와 위험 신호에 대응하고, 학생이 직접 요약하며 마친다.

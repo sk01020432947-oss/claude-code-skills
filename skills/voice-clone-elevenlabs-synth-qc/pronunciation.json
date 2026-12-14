@@ -1,0 +1,13 @@
+{
+ "_note": "write=대본 표기, say=TTS에 보낼 읽기, heard=받아쓰기에서 정상으로 인정할 표기. 틀린 발음을 발견할 때마다 여기에 추가한다.",
+ "terms": [
+  {"write": "Claude Code", "say": "클로드 코드"},
+  {"write": "Claude", "say": "클로드"},
+  {"write": "ChatGPT", "say": "챗지피티", "heard": ["챗GPT", "챗 GPT"]},
+  {"write": "Remotion", "say": "리모션"},
+  {"write": "HyperFrames", "say": "하이퍼프레임즈", "heard": ["하이퍼프레임"]},
+  {"write": "ElevenLabs", "say": "일레븐랩스", "heard": ["일레븐 랩스", "11랩스"]},
+  {"write": "API", "say": "에이피아이", "heard": ["API"]},
+  {"write": "AI", "say": "에이아이", "heard": ["AI"]}
+ ]
+}

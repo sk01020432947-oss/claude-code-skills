@@ -33,8 +33,8 @@ description: 하나의 원천(YouTube URL·웹 글 URL·내 원고/설교 전사
 |---|---|
 | 블로그 | `sermon-to-blog` (설교) / `content-strategy`·`copywriting` (일반) |
 | 설교 영상 메타·쇼츠 추천 | `sermon-to-youtube` |
-| SNS 캡션 | `church-social-post` / `moai-threads-poster:threads-post-draft` |
-| 뉴스레터·교우 편지 | `church-email` / `church-letter` |
+| SNS 캡션 | `church-social-post` |
+| 뉴스레터·교우 편지 | `church-admin-assistant`(주간 이메일) / `church-letter` |
 | 소그룹 질문 | `small-group-questions` |
 | 카드뉴스·인스타툰 | `insta-toon`, `kbg-infographic` |
 | 이미지·썸네일 | `media-gen-image` (fal nano-banana-pro) |
@@ -46,7 +46,7 @@ description: 하나의 원천(YouTube URL·웹 글 URL·내 원고/설교 전사
 ## 4. 검수 게이트 (reviewer 역할)
 
 1. `content-fidelity-auditor` — 브리프 팩트 앵커와 대조 (설교·신학 원고면 본문 해석·교리 훼손 여부 포함)
-2. `humanize-korean` 또는 `ai-tell-detector` — AI 티 제거
+2. `korean-humanizer` 또는 `ai-tell-detector` — AI 티 제거
 3. `korean-spell-check` — 맞춤법
 4. 플랫폼 규격: 스레드 280자, 쇼츠 대본 약 150~180자, 카드뉴스 4:5(1080×1350), 썸네일 16:9(1280×720)
 

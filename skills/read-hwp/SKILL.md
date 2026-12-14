@@ -1,6 +1,6 @@
 ---
 name: read-hwp
-description: Use kordoc for agent-native HWP/HWPX document parsing, JSON extraction, diffing, form-field extraction, and Markdown→HWPX reverse conversion (read/convert only — for binary editing use rhwp-edit).
+description: Use kordoc for agent-native HWP/HWPX document parsing, JSON extraction, diffing, form-field extraction, and Markdown→HWPX reverse conversion (read/convert only — for binary editing use rhwp-edit). If the kordoc MCP tools (mcp__kordoc__*) are connected, use them first.
 license: MIT
 metadata:
   category: documents

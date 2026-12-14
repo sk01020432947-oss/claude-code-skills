@@ -1,6 +1,6 @@
 ---
 name: skill-scout
-description: Search existing local, marketplace, GitHub, and web skill sources before creating a new skill. Use when the user wants to create, build, fork, or find a skill for a workflow.
+description: Search existing local, marketplace, GitHub, and web skill sources before creating a new skill. Use when the user wants to create, build, fork, or find a skill for a workflow. Also handles "find a skill for X" / `npx skills find` requests.
 metadata:
   origin: community
 ---
@@ -68,6 +68,15 @@ For web search, use at most three targeted queries such as:
 "SKILL.md" keyword
 "everything-claude-code" keyword
 ```
+
+The open skills CLI searches the same ecosystem from the terminal (from find-skills):
+
+```bash
+npx skills find react performance      # keyword search
+npx skills find pr review --owner vercel-labs
+```
+
+Do not run `npx skills add ... -g -y` straight from a search hit; read the SKILL.md first (Step 4).
 
 Also check the skills.sh leaderboard (`https://skills.sh/search?q=keyword`) for
 popular community skills; install counts are a popularity signal, not a quality

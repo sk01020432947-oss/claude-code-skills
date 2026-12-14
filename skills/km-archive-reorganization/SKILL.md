@@ -11,7 +11,7 @@ description: Use when needing Archive Reorganization Mode (Mode R) - 대규모 v
 ## ⚠️ 이 환경의 실행 규칙 (아래 본문보다 우선)
 
 - **Obsidian CLI(`Obsidian.com`)는 이 PC에 설치되어 있지 않다.** 본문의 `OBSIDIAN_CLI=...` 및 Tier 1/Tier 2 명령은 전부 **무시**하고 Tier 3 기본 도구(Glob·Grep·Read·Write·Edit·Bash mv)로 수행한다.
-- **볼트 경로**: `/Users/kbg1023/obsidian` (등록된 작업 디렉터리). 원본은 WSL 기준이므로 경로는 Windows 형식으로 바꿔 쓴다.
+- **볼트 경로**: `/Users/kbg1023/obsidian` (등록된 작업 디렉터리). 원본은 WSL 기준으로 쓰였으므로 경로는 맥 경로로 바꿔 쓴다.
 - **미설치 참조 무시**: 본문이 "상세 패턴 참조"로 가리키는 `km-rules-engine.md`(R3 규칙서 설계)·`km-batch-python.md`(R4 배치 실행)·`km-export-formats.md`·`drawio-diagram.md`는 설치돼 있지 않다. 해당 Phase는 이 문서에 적힌 내용만으로 수행하고, R4 배치는 Python 스크립트를 직접 작성해 실행한다.
 - **파일 이동 전 필수**: 대량 이동은 되돌리기 어렵다. Phase R4 실행 전 대상 폴더를 백업하거나 git으로 스냅샷을 남기고, 이동 계획을 사용자에게 먼저 보여 승인받는다.
 - **삭제 금지 — 보관함 이동으로 대체**: 재편 중 파일을 `rm`으로 지우지 않는다. 불필요·중복으로 판정된 파일은 볼트 내 `_archive/` 폴더로 이동한다. 지운 파일은 되돌릴 수 없지만 보관함은 언제든 복구·최종 삭제를 사용자가 결정할 수 있다.
@@ -346,7 +346,7 @@ mv "$V/002. Folder/old-note.md" "$V/200. Literature/old-note.md"
 
 ```bash
 # 재편 전에 한 번, 후에 한 번. 깨진 링크가 늘었으면 재편이 망친 것이다.
-python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
+python3 "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
   --vault "/Users/kbg1023/obsidian/Obsidian 2025" --folder "{대상폴더}" --top 30
 ```
 

@@ -1,4 +1,4 @@
-# 커뮤니케이션·원격·협업 (24개)
+# 커뮤니케이션·원격·협업 (25개)
 
 ## 설치
 
@@ -11,7 +11,7 @@ https://github.com/sk01020432947-oss/claude-code-skills/blob/main/topics/comm.md
 클로드가 할 일: 아래 명령으로 이 주제의 스킬 폴더만 내려받아 `~/.claude/skills/`에 복사한다(Windows는 `%USERPROFILE%\.claude\skills\`). 같은 이름의 스킬이 이미 있으면 덮어쓰지 않는다. 끝나면 설치한 스킬 수를 알려 주고 Claude Code를 다시 시작하라고 안내한다.
 
 ```bash
-rm -rf /tmp/ccs-comm && git clone --depth 1 --filter=blob:none --sparse https://github.com/sk01020432947-oss/claude-code-skills.git /tmp/ccs-comm && cd /tmp/ccs-comm && git sparse-checkout set skills/gws-calendar skills/gws-calendar-agenda skills/gws-calendar-insert skills/gws-classroom skills/gws-docs skills/gws-docs-write skills/gws-drive skills/gws-drive-upload skills/gws-forms skills/gws-gmail skills/gws-gmail-read skills/gws-gmail-reply skills/gws-gmail-send skills/gws-gmail-triage skills/gws-shared skills/gws-sheets skills/gws-sheets-append skills/gws-sheets-read skills/gws-slides skills/gws-tasks skills/gws-workflow skills/gws-workflow-meeting-prep skills/gws-workflow-weekly-digest skills/nopal && mkdir -p ~/.claude/skills && cp -Rn skills/. ~/.claude/skills/; ls skills | wc -l
+rm -rf /tmp/ccs-comm && git clone --depth 1 --filter=blob:none --sparse https://github.com/sk01020432947-oss/claude-code-skills.git /tmp/ccs-comm && cd /tmp/ccs-comm && git sparse-checkout set skills/gws-calendar skills/gws-calendar-agenda skills/gws-calendar-insert skills/gws-classroom skills/gws-docs skills/gws-docs-write skills/gws-drive skills/gws-drive-upload skills/gws-forms skills/gws-gmail skills/gws-gmail-read skills/gws-gmail-reply skills/gws-gmail-send skills/gws-gmail-triage skills/gws-shared skills/gws-sheets skills/gws-sheets-append skills/gws-sheets-read skills/gws-slides skills/gws-tasks skills/gws-workflow skills/gws-workflow-meeting-prep skills/gws-workflow-weekly-digest skills/nopal skills/zoom-in-screen && mkdir -p ~/.claude/skills && cp -Rn skills/. ~/.claude/skills/; ls skills | wc -l
 ```
 
 외부 오픈소스에서 온 스킬은 각 `SKILL.md`의 license·저자 표기를 따릅니다.
@@ -43,4 +43,5 @@ rm -rf /tmp/ccs-comm && git clone --depth 1 --filter=blob:none --sparse https://
 | [gws-workflow](../skills/gws-workflow) | Google Workflow: Cross-service productivity workflows.<br>Google Workflow: 여러 서비스를 아우르는 생산성 워크플로. |  |
 | [gws-workflow-meeting-prep](../skills/gws-workflow-meeting-prep) | Google Workflow: Prepare for your next meeting: agenda, attendees, and linked docs.<br>Google Workflow: 다음 회의 준비 — 안건, 참석자, 연결된 문서. |  |
 | [gws-workflow-weekly-digest](../skills/gws-workflow-weekly-digest) | Google Workflow: Weekly summary: this week's meetings + unread email count.<br>Google Workflow: 주간 요약 — 이번 주 회의와 읽지 않은 이메일 수. |  |
-| [nopal](../skills/nopal) | Google Workspace 오케스트레이션 — 자연어로 9개 서비스를 자동 조합 Gmail·Calendar·Drive·Sheets·Docs·Slides·Chat·Tasks·Meet을 gws CLI로 조합한다. 읽기 조회는 바로 실행하고 쓰기·변경은  |  |
+| [nopal](../skills/nopal) | Google Workspace 오케스트레이션 — 자연어로 9개 서비스를 자동 조합 |  |
+| [zoom-in-screen](../skills/zoom-in-screen) | 화면 녹화 영상에 맥락에 맞는 확대/축소와 클릭 강조 빨간 라운드 박스를 넣을 때 사용 (\"화면 확대해줘\", \"줌 편집\", \"클릭한 곳 빨간 박스\"). | 화면 확대해줘\·줌 편집\·클릭한 곳 빨간 박스\ |

@@ -72,6 +72,13 @@ directly and uses its own plan, apply, OfficeCLI, and native-render gates.
 
 If the content material is only a topic with no supporting facts, gather or ask for source material first. Do not invent detailed factual content.
 
+### 1.1 House rules and outline gate (added 2026-11-28, from 퇴사한아빠 「회사 양식 그대로 PPT」)
+
+- **House rules**: if `house-rules.md` (or `우리교회_규칙.md` / `우리회사_규칙.md`) sits next to the source PPTX or in the user's project, read it before planning and obey it. Template: [`references/house-rules.md`](references/house-rules.md).
+- **Outline gate**: before `fill_plan.json`, show (a) a color/font checklist extracted from the template and (b) a one-line-conclusion-per-slide outline, stating 보고용 (dense, read at desk) or 발표용 (one message per slide). Ask 「이대로 갈까요?」 and stop until the user approves. Skip only if the user said "바로 만들어".
+- **Rules grow with use**: when the user corrects the output and adds "규칙에 넣어 줘", append one numbered line to the house-rules file (never rewrite earlier lines) and say which line was added.
+- Charts stay native PowerPoint charts (「데이터 편집」 must open); never paste a chart as an image.
+
 ---
 
 ## Step 2: Create the Project Workspace

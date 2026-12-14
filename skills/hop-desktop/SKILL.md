@@ -43,7 +43,7 @@ qlmanage -t -s 512 -o /tmp "/경로/문서.hwp"  # 첫 쪽 PNG 썸네일
 |---|---|
 | HWP/HWPX 열기, 다중 창, 드래그&드롭, 파일 연결 | 지원 |
 | HWP 저장/다른 이름 저장(원자적 저장, 외부 변경 감지) | 지원 |
-| HWPX 저장 | **막혀 있음** → HWP로 Save As 또는 hwpx 스킬로 생성 |
+| HWPX 저장 | **막혀 있음** → HWP로 Save As 또는 hwpxskill 스킬로 생성 |
 | PDF 내보내기(텍스트 검색 가능, rhwp v0.8.4+) | 지원 |
 | 인쇄, 다크 테마, 암호 문서 열기 | 지원 |
 | autosave/복구 | 없음 → 자주 Cmd+S |

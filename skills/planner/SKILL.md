@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Create structured plans for multi-task projects that can be used by the task-orchestrator skill. Use when breaking down complex work into parallel and sequential tasks with dependencies.
+description: Create structured plans for multi-task projects that can be used by the parallel-task skill. Use when breaking down complex work into parallel and sequential tasks with dependencies.
 metadata: {"clawdbot":{"emoji":"📋"}}
 permissions:
   - file_write: "May save the completed plan to a file when the user asks for a persisted artifact."
@@ -11,7 +11,7 @@ permissions:
 Create structured, orchestrator-ready plans for multi-task projects.
 
 **Source**: Adapted from am-will's codex-skills workflow patterns
-**Pairs with**: task-orchestrator skill for follow-on implementation
+**Pairs with**: parallel-task skill for follow-on implementation
 
 ---
 

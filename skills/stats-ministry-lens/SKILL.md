@@ -18,8 +18,9 @@ description: '목회·사회복지·강의·지역 브리프에 국가 공식 �
 | 설교 서론·예화 | `quick_trend(keyword)` → `explain_statistic(keyword)` | 한 문장 수치 + 변화율 + 각주 1줄. 잠정치면 "잠정" 표기 |
 | 지역 목회 현황 | `quick_rank(출산율, 시군구)` → `quick_stats` 개별 지표 → (보조) `chain_region_brief(detail)` | 1쪽 브리프: 지표·기준시점·전국 순위·목회 시사점 3개 |
 | 통합돌봄·복지 강의 | `chain_policy_indicator(aging\|lowFertility)` → `chain_compare_regions` | 슬라이드용 표 + 그래프용 연도별 값 |
-| 연간계획·비전 환경분석 | `chain_policy_indicator` 2~3개 영역 → `churchplan-diagnostics`/`vision-foresight-environmental-scanning` 스킬로 넘김 | STEEP의 S(사회) 칸 근거 수치 |
+| 연간계획·비전 환경분석 | `chain_policy_indicator` 2~3개 영역 → `churchplan-diagnostics` 스킬로 넘김 | STEEP의 S(사회) 칸 근거 수치 |
 | 의회·정책 비교표 | `chain_compare_regions(regions[], keywords[])` (+ `local-government` MCP 예산, `korean-law` 조례) | 지역×지표 매트릭스 + 비교가능성 경고 |
+| 지역 지도(시군구 색칠 지도) | `~/Desktop/cysjavis/공공데이터/지도만들기_카파시usaciv_2026-12-03/지도만들기.py`를 복사해 `SIDO`·지표만 바꿔 실행 (kosis-stats + admdongkor 경계 + npx mapshaper). 함정: ① 지역코드가 표마다 다르니 상위 시도명+이름으로 연결 ② 읍면동은 출장소 합산(순천 해룡면=해룡면+상삼·신대출장소) ③ 선 줄이면 섬이 빠짐 ④ 비율과 실제 수를 함께 제시 | 파일 하나짜리 HTML 지도 + 합계 검산 결과 + 경계 출처 문구 |
 
 키워드에 없으면 `search_statistics` → `get_statistics_data`, 그래도 없으면 `kosis-stats` 스킬(원 API)로 내려간다.
 

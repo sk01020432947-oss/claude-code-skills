@@ -1,0 +1,9 @@
+{
+  "package": "connect-ai-accountant",
+  "version": "0.7.0",
+  "kit": "/Users/kbg1023/.connect-ai/connect-ai-accountant/0.7.0",
+  "bin": "/Users/kbg1023/.connect-ai/connect-ai-accountant/0.7.0/bin/cli.mjs",
+  "installedAt": "2026-12-05T07:15:51.125Z",
+  "run": "node \"/Users/kbg1023/.connect-ai/connect-ai-accountant/0.7.0/bin/cli.mjs\"",
+  "fallback": "npx github:wonseokjung/connect-ai-accountant#4be0db7a2b8d2c7a264a81d345e83daef9ad026c"
+}

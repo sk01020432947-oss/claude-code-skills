@@ -28,7 +28,6 @@ allowed-tools:
 
 Glob으로 플러그인 의존성을 확인한다 (유저에게 묻지 않음):
 - `$HOME/.claude/plugins/cache/*/docs-guide` → 있으면 기술 문서 조사에 활용
-- `$HOME/.claude/plugins/cache/*/deep-research` → 있으면 종합 리서치에 활용
 - 둘 다 없으면 WebSearch 폴백
 
 ## Turn 1: 아이디어 분석 + 동적 질문
@@ -121,7 +120,7 @@ Use AskUserQuestion to ask the user:
 - `PRD/04_PROJECT_SPEC.md` — 프로젝트 스펙 (AI 행동 규칙)
 - `PRD/README.md` — 네비게이션
 
-문서 템플릿: Read `${CLAUDE_PLUGIN_ROOT}/skills/show-me-the-prd/references/document-templates.md`
+문서 템플릿 파일은 따로 없다. 위 목록의 문서별 설명대로 작성한다.
 
 ## Turn 7: 완료 안내
 

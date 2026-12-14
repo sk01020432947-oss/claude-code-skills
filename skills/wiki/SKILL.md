@@ -14,7 +14,7 @@ path:
 
 ```bash
 CORE=/Users/kbg1023/DEV/claude-obsidian/scripts/claude-obsidian.py
-python "$CORE" --help
+python3 "$CORE" --help
 ```
 
 Resolve a vault in this order: explicit `--vault`,
@@ -32,9 +32,9 @@ Use the deterministic setup commands. Both are dry-run by default.
 For a new, separate vault:
 
 ```bash
-python "$CORE" init /absolute/path/to/vault \
+python3 "$CORE" init /absolute/path/to/vault \
   --generated-at <ISO-UTC> --operation-id init-reviewed
-python "$CORE" init /absolute/path/to/vault \
+python3 "$CORE" init /absolute/path/to/vault \
   --generated-at <ISO-UTC> --operation-id init-reviewed \
   --approved-plan-sha256 <reviewed-sha256> --apply
 ```
@@ -42,9 +42,9 @@ python "$CORE" init /absolute/path/to/vault \
 For an existing Obsidian vault:
 
 ```bash
-python "$CORE" adopt /absolute/path/to/vault \
+python3 "$CORE" adopt /absolute/path/to/vault \
   --generated-at <ISO-UTC> --operation-id adopt-reviewed
-python "$CORE" adopt /absolute/path/to/vault \
+python3 "$CORE" adopt /absolute/path/to/vault \
   --generated-at <ISO-UTC> --operation-id adopt-reviewed \
   --approved-plan-sha256 <reviewed-sha256> --apply
 ```
@@ -96,7 +96,7 @@ After a successful apply, report the operation ID and exact changed paths. If th
 user explicitly wants a Git checkpoint, run it separately:
 
 ```bash
-python "$CORE" checkpoint OPERATION_ID --vault /absolute/path/to/vault
+python3 "$CORE" checkpoint OPERATION_ID --vault /absolute/path/to/vault
 ```
 
 On a conflict, re-read and rebuild. On interruption, use `transaction recover`.

@@ -11,10 +11,9 @@ DB를 임시 폴더로 복사해 읽기 전용으로 열기 때문에 **원본�
 ## 실행 방법
 
 ```
-python "/Users/kbg1023/.claude\skills\zotero\scripts\zotlib.py" <명령>
+python3 ~/.claude/skills/zotero/scripts/zotlib.py <명령>
 ```
 
-Windows에서 한글 출력이 깨지면 `$env:PYTHONIOENCODING="utf-8"` 를 먼저 설정한다.
 파이썬은 `python3`.
 
 ## 명령
@@ -45,7 +44,7 @@ PDF를 찾겠다고 파일 시스템을 뒤지지 않는다 — storage 폴더�
 전체 항목 수보다 "인용 가능한 항목 수"(저자·연도·제목이 모두 있는 것)가 실제 답이다.
 
 **BibTeX가 필요할 때**는 Better BibTeX 자동 export 파일이 있으면 그것을 먼저 쓴다
-(`/Users/kbg1023/Documents\research\refs.bib`). 없을 때만 `bib` 명령으로 생성한다.
+(`~/Documents/research/refs.bib`). 없을 때만 `bib` 명령으로 생성한다.
 BBT가 생성한 인용키가 정본이고, 이 스크립트의 키는 대체품이다.
 
 **쓰기 작업은 하지 않는다.** 항목 추가·수정·삭제·병합은 전부 Zotero GUI에서 사용자가 한다.
@@ -56,9 +55,9 @@ BBT가 생성한 인용키가 정본이고, 이 스크립트의 키는 대체품
 서지정보 없는 독립 PDF가 있으면 `zrecover.py`로 후보 메타데이터를 찾는다.
 
 ```
-python "/Users/kbg1023/.claude\skills\zotero\scripts\zrecover.py" scan       # 대상 목록
-python "/Users/kbg1023/.claude\skills\zotero\scripts\zrecover.py" match -n 40
-python "/Users/kbg1023/.claude\skills\zotero\scripts\zrecover.py" export -o <폴더>
+python3 ~/.claude/skills/zotero/scripts/zrecover.py scan       # 대상 목록
+python3 ~/.claude/skills/zotero/scripts/zrecover.py match -n 40
+python3 ~/.claude/skills/zotero/scripts/zrecover.py export -o <폴더>
 ```
 
 - 조회 순서는 한글 파일명이면 KCI → Crossref → OpenAlex, 그 외는 Crossref → OpenAlex → KCI.

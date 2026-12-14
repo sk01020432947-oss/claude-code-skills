@@ -10,7 +10,7 @@ SKILL = Path(__file__).resolve().parent
 TOOL = SKILL.parent                                  # 통합수집기/
 # 코드만 — 이름을 하나씩 적는다(글롭을 쓰면 자료 파일이 딸려 올 수 있다)
 CODE = ["통합정리.py", "통합수집기.js", "통합수집기-북마클릿.txt", "수집기.js", "수집기-북마클릿.txt",
-        "수집기_점검.html", "parse_manual.py", "make_review_page.py"]
+        "수집기_점검.html", "parse_manual.py", "make_review_page.py", "로그인창수집.py"]
 SIDE = [TOOL.parent / "카카오톡_자료정리" / "카카오톡_자료정리.py", Path.home() / ".claude/hooks/artifact-ledger.py"]
 pairs = [(TOOL / n, SKILL / "assets" / n) for n in CODE] + [(p, SKILL / "assets" / "곁도구" / p.name) for p in SIDE]
 pairs.append((TOOL / "CLAUDE.md", SKILL / "references" / "기능명세.md"))   # 이름을 바꾼다: 하위 폴더의 CLAUDE.md 는 지침으로 읽힌다

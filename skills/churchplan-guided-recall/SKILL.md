@@ -4,11 +4,13 @@ description: >-
   ## TLDR — 자료 없이 찾아온 담임목사의 "지난 1년 기억"을, 따뜻한 회상 인터뷰로 끌어내어 다음 단계 스킬들이 컨설팅급 신년 목회계획을 세울 수 있는 표준 회상 데이터셋으로 변환하는 PastorPlan 2027 패키지의 출발점 **대표 스킬**. 심문도 진실게임도 아니다 — 목사의 기억·지식·감정을 목양적 동행으로 유도(elicitation)하는 것이 본질. 사용자(목사)는 이 대표 스킬과만 대화하며, 대표 스킬이 8개 INTERNAL 하위 스킬(interview·calendar-walk·people-recall·scale-recall·heart-recall·health-map·dataset-builder·fidelity-guard)을 목적에 맞게 자동 orchestration 한다.
 
   ## Triggers — 사용자가 '회상 인터뷰', '교회 진단 시작', '신년 목회계획 시작', '작년 돌아보기', '자료가 없어요', '기억나는 대로', '통계 파일이 없어요', '빈손으로 왔어요', 'guided recall', '목회계획 워크샵 세션 1', '지난 1년 회상', '교회 현황을 기억으로'를 말하거나, 교회 통계·예산서·등록부 같은 자료 없이 지난 1년을 정리해 신년 목회계획을 세우려 할 때 *단독으로* 발동한다. 8개 하위 스킬은 disable-model-invocation 이며 본 대표 스킬만이 자동 호출한다. PastorPlan 2027 패키지에서 churchplan-diagnostics(#1) 앞에 반드시 선행한다.
-
-  ## Detailed Methodology — "목자는 숫자는 잊어도 양은 기억한다"는 전제에서 출발. 끌어내기(Elicitation) → 구조화(Structuring) → 신뢰 보호(Integrity) 3군 + 진행자로 9개 스킬 정렬. 시작 시 교단·규모·지역·목회형태를 1회 질문(hardcoding 금지, 누구든 사용)하여 질문 톤을 맞춤. 그 후 (1) interview 동행자가 적응형 꼬리질문·다각도 재질문(편향 완화 내장)으로 대화를 구동하며 (2) calendar-walk 가 1→12월 순회로 시간의 기억을(최신·선명성 편향 차단) (3) people-recall 이 새가족→정착→이탈→리더 깔때기로 사람의 기억을 (4) scale-recall 이 출석·헌금·등록을 단정값이 아닌 범위+신뢰수준(상/중/하)으로 (5) heart-recall 이 기쁨·아픔·밤잠 설친 것·기도 키워드·붙든 본문·교회 상황·목사의 직관 곧 마음의 기억을 끌어낸다. 이어 (6) health-map 이 8영역(예배·말씀·교제·전도·양육·봉사·선교·재정) 체감 점수와 추이를 정리하고 (7) dataset-builder 가 표준 데이터셋(JSON)+12개월 타임라인으로 정규화하며 (8) fidelity-guard 가 추정/실측을 구분하고 '신뢰 하' 항목을 가정으로 표시하며 근거 없는 임의 수치 생성을 결정론 스크립트로 차단(garbage-in 차단)한다. 모든 응답은 Orchestration Trace(발동 cycle·호출 순서·AI Agent·각 산출물 별도 섹션·통합 synthesis)로 검증 가능하게 표시. 산출물은 churchplan-diagnostics(#1)·vision-discernment(#2)·goal-architect(#3)의 입력이 된다.
 ---
 
 # churchplan-guided-recall — 회상 인터뷰 엔진 (PastorPlan 2027 대표 스킬)
+
+## 방법 요약 (설명란에서 옮김, 2026-12-14)
+
+"목자는 숫자는 잊어도 양은 기억한다"는 전제에서 출발. 끌어내기(Elicitation) → 구조화(Structuring) → 신뢰 보호(Integrity) 3군 + 진행자로 9개 스킬 정렬. 시작 시 교단·규모·지역·목회형태를 1회 질문(hardcoding 금지, 누구든 사용)하여 질문 톤을 맞춤. 그 후 (1) interview 동행자가 적응형 꼬리질문·다각도 재질문(편향 완화 내장)으로 대화를 구동하며 (2) calendar-walk 가 1→12월 순회로 시간의 기억을(최신·선명성 편향 차단) (3) people-recall 이 새가족→정착→이탈→리더 깔때기로 사람의 기억을 (4) scale-recall 이 출석·헌금·등록을 단정값이 아닌 범위+신뢰수준(상/중/하)으로 (5) heart-recall 이 기쁨·아픔·밤잠 설친 것·기도 키워드·붙든 본문·교회 상황·목사의 직관 곧 마음의 기억을 끌어낸다. 이어 (6) health-map 이 8영역(예배·말씀·교제·전도·양육·봉사·선교·재정) 체감 점수와 추이를 정리하고 (7) dataset-builder 가 표준 데이터셋(JSON)+12개월 타임라인으로 정규화하며 (8) fidelity-guard 가 추정/실측을 구분하고 '신뢰 하' 항목을 가정으로 표시하며 근거 없는 임의 수치 생성을 결정론 스크립트로 차단(garbage-in 차단)한다. 모든 응답은 Orchestration Trace(발동 cycle·호출 순서·AI Agent·각 산출물 별도 섹션·통합 synthesis)로 검증 가능하게 표시. 산출물은 churchplan-diagnostics(#1)·vision-discernment(#2)·goal-architect(#3)의 입력이 된다.
 
 > **이 스킬이 하는 일은 심문이 아니라 동행이다.** 자료 없이 빈손으로 찾아온 담임목사 곁에 앉아, 지난 1년의 기억·지식·감정을 따뜻하게 길어 올린다. 그 길어 올린 것이 다음 스킬들(진단→분별→목표→설계)이 컨설팅급 신년 목회계획을 세우는 토대가 된다.
 

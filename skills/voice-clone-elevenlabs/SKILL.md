@@ -37,12 +37,13 @@ description: 검증된 대본 청크를 ElevenLabs로 일관된 나레이션 오
    글자한도 10,000). 표현형 오디오태그가 꼭 필요하면 `eleven_v3`(단 alpha·**stitching 불가**)
    — 트레이드오프를 명시하고 결정.
 3. **청킹** → 검증: `[[voice-clone-elevenlabs-chunk]]` — 문장 경계, 모델 글자한도 미만, stitch 체인.
-4. **합성+QC** → 검증: `[[voice-clone-elevenlabs-synth-qc]]` — 잠금 설정·seed, stitching,
-   `/with-timestamps`로 문자 정렬 수집, 경계 음질 QC.
+4. **합성+QC** → 검증: `[[voice-clone-elevenlabs-synth-qc]]` — 발음 사전 적용(`tts_text`), 잠금 설정·seed,
+   stitching, `/with-timestamps`로 문자 정렬 수집, 경계 음질 QC, **받아쓰기 역검사 → 틀린 세그먼트만 재합성**.
 
 ## 출력 계약
 
 - `audio/seg-NN.mp3` — 세그먼트별 오디오(동일 voice_id·settings·seed)
 - `audio/timestamps.json` — 문자 단위 alignment(이후 립싱크·자막 정렬용)
 - `audio/synth-manifest.json` — `[{id, request_id, voice_id, model_id, seed, settings}]`(재현·stitching 추적)
+- `audio/backcheck.json` — 받아쓰기 역검사(재생성 대상 `redo`가 비어야 완료)
 - 경계 음질 QC 결과. 상위 `[[youtube-video-pipeline]]`로 반환 → `[[heygen-avatar-render]]` 입력.

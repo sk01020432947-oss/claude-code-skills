@@ -10,10 +10,10 @@ description: Use when needing Knowledge Manager 링크 강화 스킬. Obsidian v
 ## ⚠️ 실행 방법 — 이 절이 아래 본문 전체보다 우선한다
 
 **Phase 1~2(키워드 추출·관련 노트 탐색·점수 계산)는 스크립트가 대신한다.**
-본문의 `Obsidian.com` CLI 명령은 전부 무시한다 — 이 PC에 CLI는 없다.
+본문의 `Obsidian.com` CLI 명령은 전부 무시한다 — 윈도우용 명령이라 이 맥에서는 돌지 않는다.
 
 ```bash
-python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
+python3 "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
   --vault "/Users/kbg1023/obsidian/Obsidian 2025" --note "기준노트제목"
 ```
 
@@ -86,7 +86,7 @@ python "$HOME/.claude/skills/km-link-audit/scripts/vault_graph.py" \
 
 **두 파일을 모두 고친다.** 기준 노트에 링크를 넣고 상대 노트에도 역방향 링크를 넣는다.
 한쪽만 걸면 그래프가 단방향으로 남아 다음 감사에서 다시 잡힌다.
-도구는 **Read → Edit**. CLI도 MCP도 이 환경엔 없다.
+도구는 **Read → Edit**. 본문의 CLI 명령은 쓰지 않는다. 볼트 검색이 필요하면 alda MCP를 쓴다.
 
 ### 3.1 넣기 전 확인
 
@@ -223,4 +223,4 @@ km-link-audit 실행 → 고아·연결부족 목록
 | 본문 확인 | Read |
 | 링크 삽입 | Edit |
 
-CLI·MCP 계층은 이 환경에 없다. 위 세 가지가 전부다.
+본문의 CLI 계층은 이 맥에서 쓰지 않는다. 위 세 가지가 전부다.

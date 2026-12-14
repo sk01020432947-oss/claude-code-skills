@@ -76,7 +76,7 @@ Context Budget Report
 ═══════════════════════════════════════
 
 Total estimated overhead: ~XX,XXX tokens
-Context model: Claude Sonnet (200K window)
+Context model: <current session model> (<its window size>)
 Effective available context: ~XXX,XXX tokens (XX%)
 
 Component Breakdown:

@@ -62,5 +62,5 @@ description: "논문 투고 직전, reporting guideline(CONSORT·STROBE·PRISMA�
 
 ## 참고
 
-- 정본 안내서: `/Users/kbg1023/Documents\reporting-guideline-router.html`
+- 정본 안내서: `~/Desktop/cysjavis/매뉴얼/논문_연구도구/보고지침_라우터.html`
 - EQUATOR Network: https://www.equator-network.org/reporting-guidelines/

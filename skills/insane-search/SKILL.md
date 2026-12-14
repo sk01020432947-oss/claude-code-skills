@@ -18,7 +18,7 @@ description: >
 ---
 
 <!-- cysjavis 채택판 (vendored) — 2026-06-25
-  원천: fivetaku/insane-search (MIT, 핀 49306346b59aa89b5e96d98e1104da0890deed72). 출처·라이선스: ../THIRD_PARTY.md
+  원천: fivetaku/insane-search (MIT, 핀 49306346b59aa89b5e96d98e1104da0890deed72). 출처·라이선스: 원 저장소 LICENSE(MIT)
   업스트림 Step 0(setup.sh ask → AskUserQuestion GitHub-star)을 **제거**했다 — 이유:
     ① setup.sh GitHub star write(gh api -X PUT user/starred)는 외부발행(HC2 오너 승인 경계)
     ② ~/.claude/settings.json SessionStart hook 직접 기입(HC4 + 'Stale pack hook cleanup' 회귀 벡터)
@@ -26,7 +26,7 @@ description: >
     ④ 무인 세션 중단(AskUserQuestion). cysjavis는 cys 소켓·preflight 경유만 — settings.json 직접조작 금지.
   의존성(curl_cffi>=0.15·bs4·yaml·yt-dlp·playwright): 무인 자동설치(pip -U / npm i -g) **기본 OFF**.
     미설치 시 graceful degrade(transport.py try/except ImportError·phase0.py). 설치는 CSO 승인·preflight C-check 경유.
-  코드 참조 주의: 본문 `from insane_search.engine import fetch`는 깨진 참조 — 실제 패키지는 `engine`,
+  코드 참조: 실제 패키지는 `engine`,
     호출은 `python3 -m engine <URL>` 또는 cwd=이 스킬 디렉터리에서 `from engine import fetch`.
   철학 포트(비헌법 참조구현물): 검증 어휘=_round/VALIDATION_VERDICT_VOCAB.md · 실패선언 게이트=_round/SEARCH_EXHAUSTION_CONTRACT.md -->
 
@@ -155,7 +155,7 @@ description: >
 ### 단일 진입점
 
 ```python
-from insane_search.engine import fetch
+from engine import fetch  # cwd = ~/.claude/skills/insane-search
 
 result = fetch(
     "https://example.com/path",

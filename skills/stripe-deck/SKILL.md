@@ -1,6 +1,6 @@
 ---
 name: stripe-deck
-description: 원고/자료를 주면 "밝은 핀테크 제품 발표자료"(HTML 덱)를 자동 생성. 순백 캔버스 상단 1/3에 크림·셔벗오렌지·라벤더·인디고·루비핑크 그라디언트 메시를 깔고, 그 위에 weight 300 초박 디스플레이(음수 자간 -1.4px)와 인디고(#533afd) pill 버튼 하나, 그리고 tabular-nums 숫자가 든 제품 UI 목업을 얹는 스타일. Stripe·Vercel·Resend·Cal.com 등 밝은 개발자/핀테크 제품 페이지의 덱 언어를 대표한다. 사용자가 "스트라이프 스타일", "그라디언트 메시", "밝은 SaaS 덱", "핀테크 발표자료", "/stripe-deck"을 요청할 때 발동. 다크 SaaS는 linear-deck, 무채색 초미니멀은 apple-deck이 담당한다.
+description: 원고/자료를 주면 "밝은 핀테크 제품 발표자료"(HTML 덱)를 자동 생성. 순백 캔버스 상단 1/3에 크림·셔벗오렌지·라벤더·인디고·루비핑크 그라디언트 메시를 깔고, 그 위에 weight 300 초박 디스플레이(음수 자간 -1.4px)와 인디고(#533afd) pill 버튼 하나, 그리고 tabular-nums 숫자가 든 제품 UI 목업을 얹는 스타일. Stripe·Vercel·Resend·Cal.com 등 밝은 개발자/핀테크 제품 페이지의 덱 언어를 대표한다. 사용자가 "스트라이프 스타일", "그라디언트 메시", "밝은 SaaS 덱", "핀테크 발표자료", "/stripe-deck"을 요청할 때 발동.
 ---
 
 # Stripe Deck — 밝은 핀테크 제품 발표자료 생성기
@@ -116,7 +116,7 @@ stripe.com 마케팅 면의 디자인 시스템을 재현하는 스킬. 입력(�
    먼저 보여준다. **S3 비중과 메시 배치를 이 표에서 확인한다.**
 3. `<section class="slide">` 단위로 생성. 목업 이미지는 `.mock .body`에 `--img`로 건다.
 4. **발표자 노트**는 `data-note` 속성(HTML 태그 가능, `"` 금지). `S` 토글, 기본 숨김.
-5. `{주제}-deck.html`로 저장. **PPTX 변환**은 `../monoline-deck/deck2pptx.py` 공유.
+5. `~/Desktop/cysjavis/<주제폴더>/{주제}-deck.html`로 저장(파일명은 한글). **PPTX 변환**은 `../monoline-deck/deck2pptx.py` 공유.
 6. **검증**: 첫·중간·마지막 장을 캡처해 점검한다 —
    ① 디스플레이가 400 이상으로 굵어졌는가 ② 메시 하단에 경계선이 보이는가
    ③ 채워진 인디고 버튼이 한 장에 둘 이상인가 ④ 숫자에 tabular-nums가 빠졌는가

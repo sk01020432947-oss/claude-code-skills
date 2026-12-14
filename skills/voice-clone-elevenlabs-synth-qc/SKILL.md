@@ -1,6 +1,6 @@
 ---
 name: voice-clone-elevenlabs-synth-qc
-description: 청크 계획을 ElevenLabs로 실제 합성하는 하위 스킬 — request stitching(previous_request_ids·prev/next_text), 잠금된 voice_settings·seed로 일관성을 강제하고, with-timestamps로 문자 정렬을 수집하며 청크 경계 음질을 QC한다. voice-clone-elevenlabs 2단계. "음성 합성 실행 / stitching 합성 / 경계 QC" 맥락에서 발동.
+description: 청크 계획을 ElevenLabs로 실제 합성하는 하위 스킬 — request stitching(previous_request_ids·prev/next_text), 잠금된 voice_settings·seed로 일관성을 강제하고, 발음 사전을 적용해 합성한 뒤 로컬 whisper 받아쓰기로 역검사해 틀린 세그먼트만 재합성하며, with-timestamps로 문자 정렬을 수집하고 청크 경계 음질을 QC한다. voice-clone-elevenlabs 2단계. "음성 합성 실행 / stitching 합성 / 경계 QC" 맥락에서 발동.
 ---
 
 # voice-clone-elevenlabs-synth-qc
@@ -24,14 +24,23 @@ description: 청크 계획을 ElevenLabs로 실제 합성하는 하위 스킬 �
 
 1. **키·비용 확인** → 검증: `ELEVENLABS_API_KEY` 존재(없으면 deny-by-default 멈춤
    — `[[suite-runtime-keys]]`). 합성은 문자당 종량제 — 총 문자수로 `[[cost-preview-confirm]]`.
-2. **순차 합성** → 검증: `chunk-plan.json` 순서대로 각 청크 합성. 응답의 `request_id`를
+1-1. **발음 사전 적용** → 검증: `python3 bin/stt_backcheck.py alias audio/chunk-plan.json` — 사전
+   (`pronunciation.json`, 대본 표기 → 읽기)의 별칭을 적용해 청크마다 `tts_text`를 채운다. 합성에는
+   `text`가 아니라 `tts_text`를 보낸다(영어 고유명사가 섞인 문장의 오독 방지).
+2. **순차 합성** → 검증: `chunk-plan.json` 순서대로 각 청크(`tts_text`) 합성. 응답의 `request_id`를
    기록해 다음 청크의 `previous_request_ids`에 넣는다.
 3. **타임스탬프 수집** → 검증: 응답의 `alignment`(문자 start/end times) 저장.
 4. **경계 QC** → 검증: 인접 청크 경계에서 (a) 음량 레벨 (b) 말속도 (c) 톤이 급변하지 않는지
    점검(파형/라우드니스 비교). 급변 청크는 stitching 이웃·설정을 재확인하고 재합성.
+4-1. **받아쓰기 역검사** → 검증: `python3 bin/stt_backcheck.py check audio/chunk-plan.json --audio-dir audio`
+   — 로컬 whisper(외부 전송 없음)로 세그먼트마다 받아쓰고 원문과 대조한다. 유사도 0.85 미만이거나
+   사전 용어가 안 들린 세그먼트만 `audio/backcheck.json`의 `redo`에 오른다(exit 1). **그 세그먼트만**
+   재합성하고(같은 stitching 이웃·설정·seed) 다시 check. 오독 원인이 고유명사면 먼저
+   `pronunciation.json`에 용어를 추가한 뒤 재합성한다. 재합성 횟수는 상위 KPI의 `regen`에 더한다.
+   (근거: 바이브랩스 영상 04:33–05:18 — 문단별 생성, 받아쓰기 확인, 발음 사전 고정)
 5. **매니페스트** → 검증: 청크별 request_id·voice_id·model·seed·settings를 기록(재현·추적).
 
 ## 출력 계약
 
-`audio/seg-NN.mp3` · `audio/timestamps.json`(문자 정렬) · `audio/synth-manifest.json`.
-경계 QC 전부 통과해야 상위 `[[voice-clone-elevenlabs]]`가 완료를 반환. 급변 잔존 시 멈추고 보고.
+`audio/seg-NN.mp3` · `audio/timestamps.json`(문자 정렬) · `audio/synth-manifest.json` ·
+`audio/backcheck.json`(역검사, `redo` 빈 배열이어야 함). 경계 QC와 역검사 전부 통과해야 상위 `[[voice-clone-elevenlabs]]`가 완료를 반환. 급변 잔존 시 멈추고 보고.

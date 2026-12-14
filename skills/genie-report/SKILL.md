@@ -1,6 +1,6 @@
 ---
 name: genie-report
-description: 원고/자료를 주면 "그레이스케일 A4 세로 보고서"를 HTML과 편집 가능한 PPTX 두 형식으로 생성. 텍스트가 많고 복잡한 보고서·제안서 전용 — A4 210×297mm 페이지 구분 + 헤더(제목·쪽번호)/푸터 + 프리텐다드 + 무채색 그레이스케일 + 악센트 1색 옵션 + 표제부·KPI·바차트·표·강조박스가 특징. 우석지니 "AI 보고서·제안서 PPTX 작성 워크플로우" 영상(클로드 페이블+제미나이) 방법론 기반. 사용자가 "A4 보고서", "그레이스케일 보고서", "보고서 HTML PPTX", "텍스트 많은 보고서", "제안서 만들어줘", "분석 리포트", "/genie-report"를 요청할 때 발동. 16:9 발표덱은 genie-deck, 공공기관 결재문서는 official-report-skillset, 노르딕 PDF는 elegant-reports가 담당한다.
+description: 원고/자료를 주면 "그레이스케일 A4 세로 보고서"를 HTML과 편집 가능한 PPTX 두 형식으로 생성. 텍스트가 많고 복잡한 보고서·제안서 전용 — A4 210×297mm 페이지 구분 + 헤더(제목·쪽번호)/푸터 + 프리텐다드 + 무채색 그레이스케일 + 악센트 1색 옵션 + 표제부·KPI·바차트·표·강조박스가 특징. 우석지니 "AI 보고서·제안서 PPTX 작성 워크플로우" 영상(클로드 페이블+제미나이) 방법론 기반. 사용자가 "A4 보고서", "그레이스케일 보고서", "보고서 HTML PPTX", "텍스트 많은 보고서", "제안서 만들어줘", "분석 리포트", "/genie-report"를 요청할 때 발동. 16:9 발표덱은 genie-deck, 공공기관 결재문서는 official-report-skillset가 담당한다.
 ---
 
 # Genie Report — 그레이스케일 A4 보고서 생성기 (HTML + PPTX)
@@ -89,11 +89,11 @@ description: 원고/자료를 주면 "그레이스케일 A4 세로 보고서"를
 3. `<section class="page">` 단위로 생성. 악센트를 쓰면 `:root`의 `--accent`만 교체.
 4. `{주제}-report.html`로 저장. **저장 전에** impeccable 파일 예외를 먼저 등록한다(프리텐다드 단일 폰트는 이 스타일의 확정 사양 — Write 후 등록하면 Stop 훅이 한 번 더 경고하는 경합이 생긴다):
    ```
-   node /Users/kbg1023/.claude/plugins/cache/impeccable/impeccable/4.0.3/skills/impeccable/scripts/hook-admin.mjs ignore-value single-font "*" --file "<저장할 절대경로>"
+   "$(ls -d ~/.claude/plugins/cache/impeccable/impeccable/*/ | sort -V | tail -1)skills/impeccable/scripts/impeccable" hooks ignore-value single-font "*" --file "<저장할 절대경로>"
    ```
-5. **검증 (필수)**: Edge 헤드리스 print-to-pdf로 페이지 넘침을 확인한다 — **PowerShell 도구**로:
+5. **검증 (필수)**: Chrome 헤드리스 print-to-pdf로 페이지 넘침을 확인한다 — Bash로:
    ```
-   msedge --headless=new --print-to-pdf="검증.pdf" --no-pdf-header-footer "file:///...html"
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --print-to-pdf="검증.pdf" --no-pdf-header-footer "file:///...html"
    ```
    확인 항목: ① 내용이 페이지 밖으로 잘리지 않는가 ② 쪽번호가 맞는가 ③ 악센트가 2색 이상 섞이지 않았는가.
 6. **PPTX 생성**:
@@ -115,4 +115,3 @@ description: 원고/자료를 주면 "그레이스케일 A4 세로 보고서"를
 
 - 16:9 화면 발표덱 → **genie-deck** (같은 우석지니 계열, 딥퍼플 머티리얼)
 - 공공기관 결재문서(한글 문서 톤) → **official-report-skillset**
-- 노르딕 스타일 PDF 리포트 → **elegant-reports**

@@ -4,11 +4,13 @@ description: >-
   ## TLDR — guided-recall이 길어 올린 표준 회상 데이터셋을, 담임목사가 한눈에 들여다보는 "한 장짜리 교회 현황 진단 거울"로 비추는 PastorPlan 2027 패키지의 진단(DISCERN 1) 대표 스킬. 본질은 판단·정죄가 아니라 방향을 보여주는 거울 — 추정 기반으로 추이·깔때기 병목·8영역 건강·작년 마음을 비추고, 신뢰수준을 또렷이 표기해 컨설팅급 진단 대시보드(HTML)+정리표(xlsx)를 산출한다. 사용자(목사)는 이 대표 스킬과만 대화하며, 7개 INTERNAL 하위 스킬(trend-analysis·funnel-analysis·health-radar·resolution-review·findings-synthesis·dashboard-builder·fidelity-guard)을 자동 orchestration 한다.
 
   ## Triggers — 사용자가 '교회 현황 진단', '작년 리뷰', '진단 대시보드', '우리 교회 어디쯤', '회상 데이터로 진단', '교회 건강 진단', 'church diagnostics', '목회계획 세션1 진단', '강점과 과제 정리', '깔때기 병목', '8영역 진단'을 말하거나, guided-recall 회상 후 현황을 한 장으로 정리해 표어·목표 설계로 넘어가려 할 때 *단독으로* 발동한다. 7개 하위 스킬은 disable-model-invocation 이며 본 대표 스킬만 호출한다. 입력은 guided-recall의 recall-dataset.json, 출력은 vision-discernment(#2)·goal-architect(#3)의 입력이 된다.
-
-  ## Detailed Methodology — "우리는 지금 어디에 있는가"를 거울처럼 비춘다. 추정 충실도(신뢰수준 보존·범위는 범위로)와 돌봄의 톤(약한 신호=실패점수 아닌 돌봄점)을 모든 단계의 DNA로 둔다. (1) trend-analysis가 출석·헌금·등록의 방향(↑↓→)을 범위+신뢰 그대로 비추고 (2) funnel-analysis가 전도→정착→양육→리더에서 어디가 새는지 — 진단의 심장 — 를 지목하며 (3) health-radar가 8영역(예배·말씀·교제·전도·양육·봉사·선교·재정)을 레이더로 비추고 (4) resolution-review가 작년의 마음을 은혜로 돌아본다(자란 것 축하·멈춘 것 책망 없이). 이어 (5) findings-synthesis가 병목 방향을 첫 문장으로 Top3 강점·Top3 돌봄점·귀가 후 확인 목록을 모으고 (6) dashboard-builder가 신뢰 배지·범위 오차띠·따뜻한 팔레트의 한 장 HTML+xlsx를 결정론 스크립트로 렌더링하며 (7) fidelity-guard가 추정의 점값 둔갑·임의 수치·정죄 톤을 결정론 검증으로 차단한다. 초안을 목사에게 보여 "보시기에 다른 곳이 있나요?"로 1회 교정받아 확정. 모든 응답은 Orchestration Trace로 검증 가능하게 표시.
 ---
 
 # churchplan-diagnostics — 교회 현황 진단 거울 (PastorPlan 2027 대표 스킬, DISCERN 1)
+
+## 방법 요약 (설명란에서 옮김, 2026-12-14)
+
+"우리는 지금 어디에 있는가"를 거울처럼 비춘다. 추정 충실도(신뢰수준 보존·범위는 범위로)와 돌봄의 톤(약한 신호=실패점수 아닌 돌봄점)을 모든 단계의 DNA로 둔다. (1) trend-analysis가 출석·헌금·등록의 방향(↑↓→)을 범위+신뢰 그대로 비추고 (2) funnel-analysis가 전도→정착→양육→리더에서 어디가 새는지 — 진단의 심장 — 를 지목하며 (3) health-radar가 8영역(예배·말씀·교제·전도·양육·봉사·선교·재정)을 레이더로 비추고 (4) resolution-review가 작년의 마음을 은혜로 돌아본다(자란 것 축하·멈춘 것 책망 없이). 이어 (5) findings-synthesis가 병목 방향을 첫 문장으로 Top3 강점·Top3 돌봄점·귀가 후 확인 목록을 모으고 (6) dashboard-builder가 신뢰 배지·범위 오차띠·따뜻한 팔레트의 한 장 HTML+xlsx를 결정론 스크립트로 렌더링하며 (7) fidelity-guard가 추정의 점값 둔갑·임의 수치·정죄 톤을 결정론 검증으로 차단한다. 초안을 목사에게 보여 "보시기에 다른 곳이 있나요?"로 1회 교정받아 확정. 모든 응답은 Orchestration Trace로 검증 가능하게 표시.
 
 > **이 스킬은 성적표가 아니라 거울이다.** guided-recall이 길어 올린 1년의 기억을, 담임목사가 한눈에 들여다보고 "우리는 지금 어디에 있는가"를 보게 한다. 약한 곳은 실패의 낙인이 아니라 돌봄이 닿을 곳으로 비춘다. 이 거울이 다음 단계 `vision-discernment`(#2)가 올해의 부르심을 분별하는 바탕이 된다.
 

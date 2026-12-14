@@ -1,0 +1,16 @@
+[
+ {"kicker": "ROME · COLOSSEO", "title": "콜로세움", "chips": ["서기 80년 완성", "길이 189 m"],
+  "a": {"photo": "photos/Binnenzijde Colosseum.jpg", "focus": 0.54,
+        "credit": "사진: Danbu14 · CC BY-SA 3.0 · Wikimedia Commons",
+        "text": "바닥 아래 지하 통로에서 맹수와 무대 장치를 올려 보냈어요."},
+  "b": {"photo": "photos/Jean-Leon Gerome Pollice Verso.jpg", "focus": 0.4,
+        "credit": "그림: 장레옹 제롬 「폴리체 베르소」(1872) · 퍼블릭 도메인",
+        "text": "검투사 경기와 맹수 사냥이 열리던 곳이에요."}},
+ {"kicker": "ROME · PANTHEON", "title": "판테온", "chips": ["서기 2세기 완성", "돔 지름 약 43 m"],
+  "a": {"photo": "photos/Pantheon (Rome), Dome interior.jpg", "focus": 0.47,
+        "credit": "사진: Wilfredor · CC0 · Wikimedia Commons",
+        "text": "철근 없는 콘크리트 돔으로는 지금도 세계에서 가장 커요."},
+  "b": {"photo": "photos/Giovanni Paolo Panini, Interior of the Pantheon, Rome, c. 1734, NGA 165.jpg", "focus": 0.72,
+        "credit": "그림: 파니니 「판테온 내부」(1734년 무렵) · 워싱턴 국립미술관 · CC0",
+        "text": "609년에 교회가 되어 지금까지 쓰인 덕에 거의 그대로 남았어요."}}
+]

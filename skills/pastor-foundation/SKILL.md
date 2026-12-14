@@ -24,7 +24,7 @@ Before we start, I need a few details about your church. You only need to do thi
 | `DENOMINATION` | Your denomination or tradition | Nondenominational evangelical |
 | `ATTENDANCE` | Average weekly attendance | (required) |
 | `LOCATION` | City and state | (required) |
-| `BIBLE_TRANSLATION` | Preferred Bible translation | NIV |
+| `BIBLE_TRANSLATION` | Preferred Bible translation | 개역개정 (Korean churches) / NIV |
 
 ### Quick-Fill Example
 
@@ -64,7 +64,7 @@ If you specify your tradition in the context variables (e.g., "Reformed Baptist"
 
 ### Rule 3: Scripture references use your preferred translation.
 
-All quoted scripture will use the translation you set in `BIBLE_TRANSLATION`. If you did not set one, the default is NIV. See `references/bible-translations.md` for a quick guide to common translations.
+All quoted scripture will use the translation you set in `BIBLE_TRANSLATION`. If you did not set one, the default is 개역개정 for Korean-language work and NIV for English. See `references/bible-translations.md` for a quick guide to common translations.
 
 The AI will always cite book, chapter, and verse. No vague "the Bible says" references.
 

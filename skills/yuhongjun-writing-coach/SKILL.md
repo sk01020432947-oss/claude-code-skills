@@ -47,5 +47,5 @@ description: 유홍준 교수(『나의 문화유산답사기』, 『나의 인�
 
 ## 다른 코치와의 분담
 - 어휘 정확도 → adult-vocabulary-writing-coach / 구체성·정직 → frontline-writing-coach
-- 설교문 시스템 → kangjunmin-sermon-writing-coach / AI 티 제거 → humanize-korean
+- 설교문 시스템 → kangjunmin-sermon-writing-coach / AI 티 제거 → korean-humanizer
 - 이 스킬은 구조(제목·전·끝 공개·라이트모티브)와 압축(의·접속사·~했는데)을 맡는다. 함께 쓸 때는 이 스킬을 마지막 퇴고에 둔다.

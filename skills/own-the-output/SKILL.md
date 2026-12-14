@@ -1,6 +1,6 @@
 ---
 name: own-the-output
-description: AI 결과물을 '내 것'으로 만드는 7단계 점검(Jay Choi 「AI 결과물 100배 좋아지는 7가지」·Addy Osmani 인지적 항복·이해 부채 정리). 맡기기 전 내 예상 적기·누구/금지/끝 정하기, 진행 중 실행 증거 먼저 보기, 끝난 뒤 "네가 대신 정한 것·가정한 것" 보고와 "내가 놓친 것" 질문, 별로인 이유를 규칙으로 남기기. 트리거: '내 것으로 만들기', '대신 정한 것 알려줘', '결정 보고', '예상 먼저', '맡기기 전 점검', 'own the output', 'decision debrief'. 의도 합의만 필요하면 grill-me, 요구사항 인터뷰는 deep-interview, 긴 보고서를 같이 다시 쓰기는 blank-page-cowrite, 시각물 슬롭 판정은 slop-feedback-ledger, 완료 전 증거 확인은 verification-before-completion을 쓴다.
+description: AI 결과물을 '내 것'으로 만드는 7단계 점검(Jay Choi 「AI 결과물 100배 좋아지는 7가지」·Addy Osmani 인지적 항복·이해 부채 정리). 맡기기 전 내 예상 적기·누구/금지/끝 정하기, 진행 중 실행 증거 먼저 보기, 끝난 뒤 "네가 대신 정한 것·가정한 것" 보고와 "내가 놓친 것" 질문, 별로인 이유를 규칙으로 남기기. 트리거: '내 것으로 만들기', '대신 정한 것 알려줘', '결정 보고', '예상 먼저', '맡기기 전 점검', 'own the output', 'decision debrief'. 의도 합의·요구사항 인터뷰는 grill-me, 긴 보고서를 같이 다시 쓰기는 blank-page-cowrite, 시각물 슬롭 판정은 slop-feedback-ledger, 완료 전 증거 확인은 superpowers:verification-before-completion을 쓴다.
 ---
 
 # own-the-output — AI 결과물을 내 것으로

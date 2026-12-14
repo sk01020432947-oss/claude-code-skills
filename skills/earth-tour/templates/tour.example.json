@@ -1,0 +1,9 @@
+{
+  "name": "Rome tour",
+  "date": "2026-11-06",
+  "fly": 8,
+  "places": [
+    {"name": "Colosseum", "lat": 41.890251, "lon": 12.492373, "ground": 21, "height": 48, "size": 189, "stay": 25},
+    {"name": "Pantheon", "lat": 41.898616, "lon": 12.476833, "ground": 15, "height": 43, "size": 84, "stay": 25}
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: docs-guide
-description: 'Fetch and explain official docs for any library Usage: /docs-guide [library] [question], e.g. react useEffect, next.js app router caching, fastapi dependency injection. Use when the user wants the official documentation of a library or framework explained.'
+description: Fetch and explain official docs for any library
 argument-hint: "[library] [question]"
 allowed-tools:
   - WebFetch

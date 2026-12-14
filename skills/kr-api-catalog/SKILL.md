@@ -1,6 +1,6 @@
 ---
 name: kr-api-catalog
-description: 한국에서 쓸 수 있는 공개 API·데이터 포털 300+건(yybmion/public-apis-4Kr, 로컬 클론)과 글로벌 API 780+건을 키워드로 검색해 "이 일에는 어떤 API가 있나"를 답한다. 키 없이 즉시 조회. 사용자가 "한국 API 뭐 있어", "이런 데이터 주는 API", "공공/민간 API 목록", "public-apis-4Kr"을 말할 때, 또는 새 스킬·앱 설계 전에 데이터 소스 후보를 고를 때 사용. 실제 데이터 호출은 전용 스킬(kosis-stats·korea-weather·kakao-map 등 k-skill 계열)이나 public-data-finder로 넘긴다.
+description: 한국에서 쓸 수 있는 공개 API·데이터 포털 300+건(yybmion/public-apis-4Kr, 로컬 클론)과 글로벌 API 780+건을 키워드로 검색해 "이 일에는 어떤 API가 있나"를 답한다. 키 없이 즉시 조회. 사용자가 "한국 API 뭐 있어", "이런 데이터 주는 API", "공공/민간 API 목록", "public-apis-4Kr"을 말할 때, 또는 새 스킬·앱 설계 전에 데이터 소스 후보를 고를 때 사용. 실제 데이터 호출은 전용 스킬(kosis-stats·korea-weather·kakao-map 등 k-skill 계열)이나 public-data-lens MCP로 넘긴다.
 ---
 
 # kr-api-catalog
@@ -24,8 +24,8 @@ python3 ~/.claude/skills/kr-api-catalog/lookup.py --update         # git pull + 
    - 기상청 단기예보 → `korea-weather` / 에어코리아 → `fine-dust-location`
    - KOSIS → `kosis-stats` / 한국은행 ECOS → `bok-ecos-stats` / DART → `k-dart`
    - 카카오맵·모빌리티 → `kakao-map`, `korean-transit-route` / 나라장터 → `g2b-bid-search`
-   - 열린국회 → `national-assembly-tracker`, `assembly-bill-vote-search` / KIPRIS → `korean-patent-search`
+   - 열린국회 → `assembly-bill-vote-search` / KIPRIS → `korean-patent-search`
    - 국세청 사업자 → `nts-business-registration` / 실거래가 → `real-estate-search` / LH → `lh-notice-search`
-   - 법제처 → `korean-law-search`(korean-law MCP) / 공공데이터포털 목록 검색 → `public-data-finder`, `public-data-lens` MCP
+   - 법제처 → `korean-law-search`(korean-law MCP) / 공공데이터포털 목록 검색 → `public-data-lens` MCP
 3. 전용 스킬이 없으면 URL의 활용신청 절차(공공데이터포털은 로그인 → 활용신청 → 서비스키, 보통 즉시 승인)를 안내하고, 키는 환경변수로 받는다. 키 값을 대화에 적지 않는다.
 4. 목록 갱신일은 README 하단 "마지막 업데이트"에서 읽어 함께 말한다. 링크 사망 여부는 `reports/` 최신 JSON의 `is_working`으로 확인할 수 있다.

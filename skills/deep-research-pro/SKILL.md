@@ -1,6 +1,6 @@
 ---
 name: deep-research-pro
-description: 출처 있는 심층조사와 판단 브리프가 필요할 때 사용하는 OpenClaw 맞춤 리서치 스킬. 단순 검색 답변이 아니라 정책·시장·기업·기술·제도·문헌·공공기관 보고서 근거를 여러 출처로 교차확인하고, 출처 등급·첨부 PDF 확인·반대검토·합의점/쟁점·의사결정 포인트까지 정리한다. Windows/OpenClaw 환경에서는 web_search, web_fetch, browser, pdf, korean-law 도구를 사용하고, 특정 로컬 환경 전용 검색 스크립트나 저장 경로는 사용하지 않는다.
+description: 출처 있는 심층조사와 판단 브리프가 필요할 때 사용하는 OpenClaw 맞춤 리서치 스킬. 단순 검색 답변이 아니라 정책·시장·기업·기술·제도·문헌·공공기관 보고서 근거를 여러 출처로 교차확인하고, 출처 등급·첨부 PDF 확인·반대검토·합의점/쟁점·의사결정 포인트까지 정리한다. Claude Code에서는 WebSearch, WebFetch, 브라우저 도구(Claude in Chrome), Read(PDF), korean-law MCP를 사용하고, 특정 로컬 환경 전용 검색 스크립트나 저장 경로는 사용하지 않는다.
 license: See docs/attribution.md
 metadata:
   category: research
@@ -27,7 +27,7 @@ metadata:
 ### 쓰지 않는 게 좋은 경우
 
 - 단일 사실 확인이나 빠른 웹 검색이면 충분한 경우
-- 블로그·책 글감을 넓게 모으는 일반 자료 수집: `research` 우선
+- 블로그·책 글감을 넓게 모으는 일반 자료 수집: `research-sources` 우선
 - 공문서·검토보고서 초안 작성 자체: `official-report-skillset` 우선
 - HWPX 한글 파일 생성: `hwpxskill` 우선
 
@@ -39,12 +39,12 @@ metadata:
 
 ### 사용할 도구
 
-- 일반 검색: `web_search`
-- 웹 본문 확인: `web_fetch`
-- JS·로그인·뉴스/IR·동적 페이지: `browser`
-- PDF 자료 분석: `pdf`
+- 일반 검색: `WebSearch`
+- 웹 본문 확인: `WebFetch`
+- JS·로그인·뉴스/IR·동적 페이지: `browser` (여기서는 Claude in Chrome)
+- PDF 자료 분석: `pdf` (여기서는 Read 도구의 pages)
 - 한국 법령·판례·해석례·행정규칙: `korean-law` 도구군
-- 장시간·대규모 조사: 필요 시 `sessions_spawn`으로 sub-agent 위임
+- 장시간·대규모 조사: 필요 시 `Agent` 도구로 하위 에이전트 위임
 
 ### 포함 스크립트
 
@@ -59,13 +59,13 @@ metadata:
 보고서 파일 저장이 필요하면 아래 경로를 기본으로 한다.
 
 ```text
-outputs\research\YYYY-MM-DD-<slug>\
+~/Desktop/cysjavis/<주제폴더>/조사_YYYY-MM-DD-<slug>/
   brief.md
   report.md
   sources.jsonl
   quality_report.md
   failed_urls.txt
-  extracts\
+  extracts/
 ```
 
 짧은 대화 답변만 필요한 경우에도, 조사 규모가 크거나 PDF를 내려받았다면 위 경로에 작업 흔적을 남긴다. `brief.md`는 사용자에게 바로 보여줄 판단 브리프, `report.md`는 상세 보고서, `sources.jsonl`은 출처별 확인 로그, `quality_report.md`는 검증 결과를 담는다.
@@ -177,11 +177,11 @@ outputs\research\YYYY-MM-DD-<slug>\
 
 검색 스니펫만으로 결론을 내리지 않는다.
 
-- 일반 페이지는 `web_fetch`로 본문 확인
-- `web_fetch`가 401/403, JS 의존, 뉴스/IR/동적 페이지면 `browser` 사용
+- 일반 페이지는 `WebFetch`로 본문 확인
+- `WebFetch`가 401/403, JS 의존, 뉴스/IR/동적 페이지면 `browser` 사용
 - PDF 보고서·논문·보도자료 첨부는 `pdf` 도구 사용
 - 정부·공공기관 게시글에 PDF/HWPX 첨부가 있으면 HTML 본문만 읽고 끝내지 않는다. 최소 1개 핵심 첨부의 본문 또는 첫 3~5쪽을 확인한다.
-- `pdf` 도구가 URL에서 실패하면 `web_fetch` 또는 `browser`로 게시글·첨부파일 메타를 먼저 확인하고, 필요 시 `scripts/source_fetch.py`로 파일을 다운로드한 뒤 로컬 경로로 재시도한다. 로컬 PDF도 실패하면 `scripts/pdf_text_extract.py`로 필요한 페이지만 텍스트 추출한다.
+- `pdf` 도구가 URL에서 실패하면 `WebFetch` 또는 `browser`로 게시글·첨부파일 메타를 먼저 확인하고, 필요 시 `scripts/source_fetch.py`로 파일을 다운로드한 뒤 로컬 경로로 재시도한다. 로컬 PDF도 실패하면 `scripts/pdf_text_extract.py`로 필요한 페이지만 텍스트 추출한다.
 - 행정안전부·공공기관 사이트처럼 메뉴 텍스트가 과다 추출되면 `browser`의 evaluate로 `document.body.innerText`를 확인해 제목·등록일·본문·첨부파일 정보만 추린다.
 - 법령·판례·행정규칙은 `korean-law` 도구군 사용
 
@@ -205,8 +205,8 @@ PDF를 확인한 경우 보고서의 `조사 방법` 또는 출처 확인 로그
 
 | 실패 상황 | 다음 조치 |
 |---|---|
-| `web_fetch`가 401/403 또는 `fetch failed` | 같은 URL을 반복하지 말고 `browser`로 열어 snapshot/evaluate 확인 |
-| `web_fetch` 결과가 메뉴·푸터 위주 | `browser` evaluate로 `document.body.innerText` 확인 후 제목·본문·첨부파일만 추림 |
+| `WebFetch`가 401/403 또는 `fetch failed` | 같은 URL을 반복하지 말고 `browser`로 열어 snapshot/evaluate 확인 |
+| `WebFetch` 결과가 메뉴·푸터 위주 | `browser` evaluate로 `document.body.innerText` 확인 후 제목·본문·첨부파일만 추림 |
 | `pdf`가 URL에서 실패 | 게시글에서 PDF 직접 URL 확인 → `scripts/source_fetch.py`로 다운로드 → 로컬 PDF 경로로 재시도 |
 | PDF 분석 모델이 계속 실패 | `scripts/pdf_text_extract.py <file.pdf> --pages 1-5`로 목차·핵심 페이지만 텍스트 추출 |
 | PDF 텍스트 추출도 실패 | PDF 파일명·발행기관·게시글 설명만 근거로 쓰고, 본문 세부항목은 `추가 확인 필요` 표시 |
@@ -231,7 +231,7 @@ PDF를 확인한 경우 보고서의 `조사 방법` 또는 출처 확인 로그
 ```markdown
 | 출처 | 확인 방법 | 본문 확인 여부 | 신뢰도 | 보고서 반영 |
 |---|---|---|---|---|
-| 기관명/문서명 | web_fetch/browser/pdf/source_fetch.py/pdf_text_extract.py/korean-law | 예/PDF 1-5쪽/부분/실패 | 높음/중간/낮음 | 반영/보류 |
+| 기관명/문서명 | WebFetch/browser/pdf/source_fetch.py/pdf_text_extract.py/korean-law | 예/PDF 1-5쪽/부분/실패 | 높음/중간/낮음 | 반영/보류 |
 ```
 
 ### 6단계. 교차검증
@@ -420,19 +420,19 @@ PDF를 확인한 경우 보고서의 `조사 방법` 또는 출처 확인 로그
 보고서를 파일로 저장했다면 가능한 경우 아래 스크립트로 최소 구조를 확인한다.
 
 ```text
-python -X utf8 skills\deep-research-pro\scripts\validate_report.py outputs\research\YYYY-MM-DD-<slug>\report.md --min-sources 3
+python3 ~/.claude/skills/deep-research-pro/scripts/validate_report.py ~/Desktop/cysjavis/<주제폴더>/조사_YYYY-MM-DD-<slug>/report.md --min-sources 3
 ```
 
 핵심 출처가 PDF 첨부 중심인 주제라면 아래 옵션까지 사용한다.
 
 ```text
-python -X utf8 skills\deep-research-pro\scripts\validate_report.py outputs\research\YYYY-MM-DD-<slug>\report.md --min-sources 3 --require-pdf-evidence
+python3 ~/.claude/skills/deep-research-pro/scripts/validate_report.py ~/Desktop/cysjavis/<주제폴더>/조사_YYYY-MM-DD-<slug>/report.md --min-sources 3 --require-pdf-evidence
 ```
 
 보고서에 반대검토와 결정 포인트까지 요구할 때는 아래 옵션을 함께 사용한다.
 
 ```text
-python -X utf8 skills\deep-research-pro\scripts\validate_report.py outputs\research\YYYY-MM-DD-<slug>\report.md --min-sources 3 --require-pdf-evidence --require-analysis-depth
+python3 ~/.claude/skills/deep-research-pro/scripts/validate_report.py ~/Desktop/cysjavis/<주제폴더>/조사_YYYY-MM-DD-<slug>/report.md --min-sources 3 --require-pdf-evidence --require-analysis-depth
 ```
 
 검증이 실패하면 누락된 섹션, 출처 수, 한계 표시, 반대검토, 결정 포인트를 보완한 뒤 다시 저장한다.
@@ -456,7 +456,7 @@ sub-agent에게는 아래처럼 맡긴다.
 요구사항:
 - deep-research-pro OpenClaw Edition 기준으로 조사
 - 연구 질문 3~5개로 분해
-- web_search/web_fetch/browser/pdf/korean-law 도구 사용
+- WebSearch/WebFetch/browser/pdf/korean-law 도구 사용
 - 핵심 출처 본문과 첨부 PDF 최소 1개 확인
 - 단일 출처 주장은 표시
 - 결과는 핵심 요약, 핵심 발견, 공통으로 확인된 점, 엇갈리거나 조심할 점, 결정 포인트, 출처 목록으로 반환
@@ -470,7 +470,7 @@ sub-agent에게는 아래처럼 맡긴다.
 
 ```text
 주제: 공공기관 생성형 AI 도입 시 핵심 점검사항
-목표: web_search → web_fetch/browser → PDF 본문 확인 → korean-law → 반대검토 → 결정 포인트 → report.md 저장 → validate_report.py 검증 경로가 작동하는지 확인
+목표: WebSearch → WebFetch/browser → PDF 본문 확인 → korean-law → 반대검토 → 결정 포인트 → report.md 저장 → validate_report.py 검증 경로가 작동하는지 확인
 최소 출처:
 - NIA 공공부문 초거대 AI 도입·활용 가이드라인
 - 개인정보보호위원회 생성형 AI 개인정보 처리 안내서

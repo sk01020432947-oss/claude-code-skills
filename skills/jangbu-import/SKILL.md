@@ -194,7 +194,7 @@ ocr_apply_alias(
 1. PaddleOCR (PP-OCRv4 한국어) — 로컬 실행, 외부 전송 없음
 2. 룰 기반 구조화 — 정규식으로 사업자번호·합계·공급가액 추출
 3. 룰 실패 시 LLM fallback — 마스킹된 텍스트만 전달
-4. 영수증이면 `receipt_to_transaction`으로 자동 거래 등록
+4. 영수증이면 `ocr_document`로 읽은 뒤 `ingest_raw`로 거래 등록
 
 ## 보안
 

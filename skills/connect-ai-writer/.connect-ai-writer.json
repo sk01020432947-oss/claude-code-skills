@@ -1,0 +1,9 @@
+{
+  "package": "connect-ai-writer",
+  "version": "0.3.1",
+  "kit": "/Users/kbg1023/.connect-ai/connect-ai-writer/0.3.1",
+  "bin": "/Users/kbg1023/.connect-ai/connect-ai-writer/0.3.1/bin/cli.mjs",
+  "installedAt": "2026-11-26T11:56:34.055Z",
+  "run": "node \"/Users/kbg1023/.connect-ai/connect-ai-writer/0.3.1/bin/cli.mjs\"",
+  "fallback": "npx github:wonseokjung/connect-ai-writer#905779816894806e03b2335fcc0e92c709f3184c"
+}

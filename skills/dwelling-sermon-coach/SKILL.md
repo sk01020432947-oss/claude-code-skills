@@ -135,9 +135,8 @@ YAML frontmatter 형식은 `references/output-templates.md`를 참조합니다.
 
 | 스킬 | 호출 시점 |
 |---|---|
-| `chapell-christ-centered` | Stage 6 국면 B의 그리스도 중심 다리 심화 |
-| `biblical-word-study` | Stage 5 묵직한 단어가 정해진 후 심화 연구 |
-| `pastoral-assistant` | Stage 4-5의 원어 분석 보조 |
-| `bible-exegesis-8steps` | Stage 4 페리코프 분석 보완 |
-| `sermon-editor` | Stage 7 이후 원고 편집 |
-| `nt-clausal-outline` / `ot-clausal-outline` | Stage 4 본문 시각화 보완 |
+| `sermon-bible-dictionary` | Stage 5 묵직한 단어가 정해진 후 심화 연구 |
+| `sermon-greek-grammar-machen` | Stage 4-5의 원어 분석 보조 |
+| `ask-exegesis-pipeline`(플러그인) | Stage 4 페리코프 분석 보완 |
+| `sermon-toego-revision` | Stage 7 이후 원고 편집 |
+| `sermon-text-analysis-multimethod` | Stage 4 본문 시각화 보완 |

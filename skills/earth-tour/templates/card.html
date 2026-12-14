@@ -1,0 +1,166 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* the card sits right of the landmark (which holds on the left third line), inside title-safe */
+    #{{P}}-card {
+      position: absolute;
+      left: 1120px;
+      top: 188px;
+      width: 640px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(15, 16, 22, 0.78);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    #{{P}}-photo {
+      position: relative;
+      width: 640px;
+      height: 384px;
+      overflow: hidden;
+    }
+    .{{P}}-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 640px;
+      height: 384px;
+      object-fit: cover;
+    }
+    .{{P}}-credit {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 640px;
+      padding: 30px 18px 10px;
+      background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.66));
+      color: rgba(255, 255, 255, 0.86);
+      font: 500 15px/1.3 "Pretendard", sans-serif;
+    }
+    #{{P}}-text {
+      padding: 28px 36px 34px;
+    }
+    #{{P}}-kicker {
+      color: #e8b04b;
+      font: 700 17px/1 "Space Grotesk", sans-serif;
+      letter-spacing: 0.18em;
+    }
+    #{{P}}-title {
+      margin-top: 12px;
+      color: #fff;
+      font: 800 62px/1.1 "Pretendard", sans-serif;
+      letter-spacing: -0.01em;
+    }
+    #{{P}}-chips {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .{{P}}-chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(232, 176, 75, 0.16);
+      border: 1px solid rgba(232, 176, 75, 0.45);
+      color: #fff;
+      font: 600 22px/1 "Pretendard", sans-serif;
+    }
+    #{{P}}-body {
+      position: relative;
+      margin-top: 20px;
+      height: 84px;
+    }
+    .{{P}}-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 568px;
+      color: rgba(255, 255, 255, 0.88);
+      font: 500 28px/1.5 "Pretendard", sans-serif;
+      word-break: keep-all;
+    }
+  </style>
+  <div id="root" data-composition-id="{{COMP}}" data-width="1920" data-height="1080">
+    <div id="{{P}}-card">
+      <div id="{{P}}-photo">
+        <img id="{{P}}-img-a" class="{{P}}-img" data-layout-allow-overflow src="{{IMG_A}}" alt="" />
+        <img id="{{P}}-img-b" class="{{P}}-img" data-layout-allow-overflow src="{{IMG_B}}" alt="" />
+        <div id="{{P}}-credit-a" class="{{P}}-credit" data-layout-ignore>{{CREDIT_A}}</div>
+        <div id="{{P}}-credit-b" class="{{P}}-credit" data-layout-ignore>
+          {{CREDIT_B}}
+        </div>
+      </div>
+      <div id="{{P}}-text">
+        <div id="{{P}}-kicker">{{KICKER}}</div>
+        <div id="{{P}}-title">{{TITLE}}</div>
+        <div id="{{P}}-chips">
+          <div id="{{P}}-chip-1" class="{{P}}-chip">{{CHIP1}}</div>
+          <div id="{{P}}-chip-2" class="{{P}}-chip">{{CHIP2}}</div>
+        </div>
+        <div id="{{P}}-body">
+          <div id="{{P}}-line-a" class="{{P}}-line" data-layout-allow-overlap>
+            {{TEXT_A}}
+          </div>
+          <div id="{{P}}-line-b" class="{{P}}-line" data-layout-allow-overlap>
+            {{TEXT_B}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Scene clock: 0 = when the place's card comes in (make_film.py). Beat A: first photo; from BEAT_B the second
+    // photo and text (null = one photo only). The card leaves at OUT.
+    const BEAT_B = {{BEAT_B}};
+    const OUT = {{OUT}};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#{{P}}-card", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo(
+      "#{{P}}-photo",
+      { clipPath: "inset(0% 0% 100% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.out" },
+      0.15,
+    );
+    tl.fromTo("#{{P}}-img-a", { scale: 1.0 }, { scale: 1.07, duration: (BEAT_B === null ? OUT : BEAT_B) + 0.9, ease: "none" }, 0);
+    tl.fromTo("#{{P}}-credit-a", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.7);
+    tl.fromTo("#{{P}}-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.45);
+    tl.fromTo("#{{P}}-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.6);
+    tl.fromTo(".{{P}}-chip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.12 }, 0.85);
+    tl.fromTo("#{{P}}-line-a", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.3);
+    if (BEAT_B !== null) {
+      tl.fromTo("#{{P}}-img-b", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, BEAT_B);
+      tl.fromTo("#{{P}}-img-b", { scale: 1.08 }, { scale: 1.0, duration: OUT + 0.35 - BEAT_B, ease: "none" }, BEAT_B);
+      tl.to("#{{P}}-credit-a", { opacity: 0, duration: 0.3, ease: "power2.in" }, BEAT_B);
+      tl.fromTo("#{{P}}-credit-b", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, BEAT_B + 0.4);
+      tl.to("#{{P}}-line-a", { opacity: 0, y: -8, duration: 0.3, ease: "power2.in" }, BEAT_B);
+      tl.fromTo("#{{P}}-line-b", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, BEAT_B + 0.5);
+    } else {
+      tl.set(["#{{P}}-img-b", "#{{P}}-credit-b", "#{{P}}-line-b"], { opacity: 0 }, 0);
+    }
+    tl.to("#{{P}}-card", { opacity: 0, x: 30, duration: 0.35, ease: "power2.in" }, OUT);
+    window.__timelines["{{COMP}}"] = tl;
+  </script>
+</template>

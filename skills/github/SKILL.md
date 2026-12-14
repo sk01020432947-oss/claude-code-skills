@@ -1,6 +1,6 @@
 ---
 name: github
-description: When the user wants to use GitHub for SEO, parasite SEO, GEO, open source marketing, README optimization, or curated Awesome lists. Also use when the user mentions "GitHub," "GitHub SEO," "GitHub parasite SEO," "GitHub GEO," "awesome list," "GitHub README," "profile README," "pinned repositories," "Trending," "Explore," "repository name," "About section," "GitHub description," "GitHub topics," "Website field," "GitHub Pages," "github.io," "user site," "project site," "GitHub gist," "curated list," or "navigation list." Not for Medium or other non-GitHub platforms—use parasite-seo or medium-posts. For OSS business model, use open-source-strategy.
+description: When the user wants to use GitHub for SEO, parasite SEO, GEO, open source marketing, README optimization, or curated Awesome lists. Also use when the user mentions "GitHub," "GitHub SEO," "GitHub parasite SEO," "GitHub GEO," "awesome list," "GitHub README," "profile README," "pinned repositories," "Trending," "Explore," "repository name," "About section," "GitHub description," "GitHub topics," "Website field," "GitHub Pages," "github.io," "user site," "project site," "GitHub gist," "curated list," or "navigation list." Not for Medium or other non-GitHub platforms.
 metadata:
   version: 1.5.0
 ---
@@ -319,7 +319,7 @@ Match metrics to type: curated lists optimize for trust and backlinks; product r
 ## Related Skills
 
 - **parasite-seo**: Parasite SEO strategy; GitHub as Tier 2 technical platform
-- **generative-engine-optimization**: GEO strategy; GitHub for AI citation
+- **ai-seo**: GEO strategy; GitHub for AI citation
 - **open-source-strategy**: Open source commercialization; GitHub as primary distribution
 - **directory-submission**: Directory and curated list submission; awesome lists as curated lists
 - **link-building**: GitHub as link acquisition; repos, gists, awesome lists

@@ -94,4 +94,4 @@ description: 'Use when the user wants a "미색 종이 + 손그림 캐릭터 + �
 - `N` = 내레이션 패널 토글(녹음·TTS 대본 확인용), `#N` = N번 슬라이드, `?shot` = 카운터 숨김
 - `?auto=4` = 4초마다 자동 진행 — 화면 녹화(QuickTime/OBS)로 영상화할 때
 - 인쇄(⌘P) → PDF, PPTX는 `python3 ~/.claude/skills/monoline-deck/deck2pptx.py 덱.html` (공유 변환기)
-- 영상 제작 파이프라인(TTS·자막 타이밍·mp4)은 `explainer-video`/`remotion-best-practices` 스킬이 담당. 이 스킬은 화면까지.
+- 영상 제작 파이프라인(TTS·자막 타이밍·mp4)은 `explainer-video-vibelabs`/`remotion-best-practices` 스킬이 담당. 이 스킬은 화면까지.

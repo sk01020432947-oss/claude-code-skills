@@ -27,7 +27,7 @@ HTML/PPTX는 그 JSON에서 결정론적으로 생성된다.
 
 ### 1. 기계 추출
 ```bash
-python ~/.claude/skills/palette-forge/scripts/extract.py IMAGE --n 8 [--drop-bg] [--dark-only] [--crop x0,y0,x1,y1]
+python3 ~/.claude/skills/palette-forge/scripts/extract.py IMAGE --n 8 [--drop-bg] [--dark-only] [--crop x0,y0,x1,y1]
 ```
 - 제품이 밝은 배경 위: `--drop-bg`. 어두운 제품(가죽·딥 컬러): `--dark-only` + 제품 영역 `--crop`.
 - **결과를 육안 검증할 것** — 상위 클러스터가 배경·그림자·조명이면 크롭/필터를 바꿔 재추출.
@@ -48,11 +48,11 @@ python ~/.claude/skills/palette-forge/scripts/extract.py IMAGE --n 8 [--drop-bg]
 
 ### 4. 산출
 ```bash
-python  ~/.claude/skills/palette-forge/scripts/build_html.py  palette.json  "<이름>-팔레트.html"
+python3  ~/.claude/skills/palette-forge/scripts/build_html.py  palette.json  "<이름>-팔레트.html"
 node    ~/.claude/skills/palette-forge/scripts/build_deck.js  palette.json  "<이름>-테마.pptx"
-python  ~/.claude/skills/palette-forge/scripts/patch_theme.py "<이름>-테마.pptx" dk2=<ink> lt2=<paper> accent1=.. accent2=.. accent3=.. accent4=.. accent5=.. accent6=..
+python3  ~/.claude/skills/palette-forge/scripts/patch_theme.py "<이름>-테마.pptx" dk2=<ink> lt2=<paper> accent1=.. accent2=.. accent3=.. accent4=.. accent5=.. accent6=..
 ```
-- `build_deck.js`는 `NODE_PATH=~/.claude/skills/palette-forge/scripts/node_modules` 필요(사전 설치됨).
+- `build_deck.js`는 `NODE_PATH=~/.claude/skills/palette-forge/scripts/node_modules` 필요. 폴더가 없으면 먼저 `npm ci --prefix ~/.claude/skills/palette-forge/scripts`를 돌린다.
 - accent 1~6은 analysis_html의 테마 매핑 표와 동일한 순서로.
 - 산출물은 사용자가 지정한 위치, 없으면 `~/Documents`에 저장하고 SendUserFile로 전달.
 

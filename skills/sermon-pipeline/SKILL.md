@@ -72,7 +72,7 @@ metadata:
 | 신학자 코치: calvin / luther / augustine / bavinck / lloyd-jones | 아니오 | calvin |
 | 회중 맥락 (교회·절기·특별한 상황) | 아니오 | pastor-foundation의 기본 맥락 |
 | 자료층 R (아래 절) | 아니오 | 자동 감지된 것 전부 |
-| 출력 폴더 | 아니오 | `~/Documents/설교연구/{본문}_{YYYY-MM-DD}/` (본문은 `롬8_28-30`처럼 공백·콜론 없이) |
+| 출력 폴더 | 아니오 | `~/Desktop/cysjavis/설교연구/{본문}_{YYYY-MM-DD}/` (본문은 `롬8_28-30`처럼 공백·콜론 없이) |
 
 빠진 항목은 한 번에 묶어 묻고, C 트랙의 두 질문 외에는 끝까지 다시 묻지 않는다. 확정된 입력값은 아래 형식으로 `00_진행상황.md` 맨 위에 적고, 모든 서브에이전트 프롬프트에 그대로 붙인다.
 
@@ -89,7 +89,7 @@ metadata:
 | 자료 | 연결 (MCP) | 점검 | 쓰는 법 |
 |---|---|---|---|
 | Logos 주석 | `logos-bible-research` MCP | `logos_health` 호출. 도구가 안 보이면 "없음" | `logos_search_commentaries`로 본문·질문 검색 → 더 필요할 때만 `logos_get_context(hitId)`. 출처는 `[Logos: 자료명, 저자, 위치]` |
-| 주석 폴더 | `desktop-commander` MCP `start_search`(내용 검색). 도구가 없으면 python3 `os.walk` (한글 경로는 셸 글롭 금지) | 기본 후보 두 곳이 있는지 확인: `~/Downloads/from-windows/카리스주석-마크다운_변환결과`, `~/Downloads/from-windows/wbc주석_md`. NAS(ASUSTOR)가 연결돼 있으면(`/Volumes/Home` 마운트, 안 돼 있으면 `osascript -e 'mount volume "smb://KBGNAS@192.168.0.26/Home"'`) `/Volumes/Home/성서주석`·`/Volumes/Home/CHURCH DATA`도 후보로 확인한다(출처 `[NAS: 파일명]`, 읽기만). 사용자가 다른 경로를 주면 추가. 파일 수·확장자 분포를 보여 준다 | 파일명으로 책(예: "로마서", "38-1") → 본문 장절("8:28", "롬 8", "Romans 8")로 해당 부분만 발췌. PDF는 `pdftotext`/Read, HWP·HWPX는 read-hwp. 출처는 `[주석폴더: 파일명 §/쪽]` |
+| 주석 폴더 | `desktop-commander` MCP `start_search`(내용 검색). 도구가 없으면 python3 `os.walk` (한글 경로는 셸 글롭 금지) | 기본 후보 두 곳이 있는지 확인: `~/Desktop/cysjavis/주석(total)_20261003`, 외장 2T가 연결돼 있으면 `/Volumes/KBG(2T)/cysjavis/설교/주석종합(md)`. NAS(ASUSTOR)가 연결돼 있으면(`/Volumes/Home` 마운트, 안 돼 있으면 `osascript -e 'mount volume "smb://KBGNAS@192.168.0.26/Home"'`) `/Volumes/Home/성서주석`·`/Volumes/Home/CHURCH DATA`도 후보로 확인한다(출처 `[NAS: 파일명]`, 읽기만). 사용자가 다른 경로를 주면 추가. 파일 수·확장자 분포를 보여 준다 | 파일명으로 책(예: "로마서", "38-1") → 본문 장절("8:28", "롬 8", "Romans 8")로 해당 부분만 발췌. PDF는 `pdftotext`/Read, HWP·HWPX는 read-hwp. 출처는 `[주석폴더: 파일명 §/쪽]` |
 | NotebookLM | `gemini-notebook` MCP | 아래 "기본 노트북" 표의 ID를 그대로 쓴다 (노트북이 490개가 넘으니 매번 `notebook_list`를 돌리지 않는다. 사용자가 다른 노트북 이름을 말할 때만 목록을 조회). 인증 오류면 "터미널에서 `nlm login` 후 다시"를 안내하고 "없음" | `notebook_query`로 단계별 질문을 던지고 답과 출처 노트를 저장. 출처는 `[NotebookLM: 노트북/소스 제목]` |
 | Google Drive | `google-workspace` MCP (`search_docs`·`list_docs_in_folder`·`get_doc_as_markdown`). 없으면 Drive 커넥터의 `search_files`·`read_file_content` | 설정 블록에 `클라우드 드라이브: Google Drive`가 있을 때만 쓴다. 도구가 안 보이거나 인증 오류면 "없음" | 본문 장절·책 이름·주제어로 문서를 검색해 관련 부분만 발췌. 폴더 이름이 적혀 있으면 그 안에서만. 읽기만 하고 고치거나 공유하지 않는다. 출처는 `[Drive: 문서 제목]` |
 | OneDrive | 로컬 동기화 폴더 (`~/Library/CloudStorage/OneDrive-…`) — 주석 폴더와 같은 방식 | 폴더가 있는지 확인. 온라인 전용(내려받지 않은) 파일은 읽히지 않을 수 있으니 실패하면 파일명을 적고 넘어간다 | 주석 폴더와 같다. 출처는 `[OneDrive: 파일명]` |
@@ -121,7 +121,7 @@ A 트랙은 NotebookLM·주석 폴더에서 지난 설교·본문 중복 여부�
 
 ## A. 기획 (설교 이전)
 
-본문이 아직 없을 때만 돈다. 산출은 `~/Documents/설교연구/_기획/`에 둔다.
+본문이 아직 없을 때만 돈다. 산출은 `~/Desktop/cysjavis/설교연구/_기획/`에 둔다.
 
 | 상황 | 스킬 → 산출 |
 |---|---|
@@ -173,7 +173,7 @@ A 트랙은 NotebookLM·주석 폴더에서 지난 설교·본문 중복 여부�
 | 블로그 | sermon-to-blog | `09_블로그.md` |
 | 유튜브 | sermon-to-youtube | `09_유튜브.md` |
 | QT | sermon-qt-original-text-based (같은 본문, 03_주해.md 참고) | `09_QT.md` |
-| 웹툰 | insta-toon (1~4컷), 긴 회차는 webtoon-orchestrator | `09_웹툰/` |
+| 웹툰 | insta-toon (1~4컷) | `09_웹툰/` |
 | 쇼츠 | script-writer로 60초 대본 → youtube-video-pipeline이 있으면 영상까지 | `09_쇼츠/` |
 | 모션그래픽 | explainer-video, 없으면 media-gen-video | `09_모션그래픽/` |
 

@@ -62,7 +62,7 @@ Guides selecting and organizing information sources for marketing research: cont
 |-------|------------------------------|
 | **keyword-research** | Newsletters, community for long-tail and question keywords |
 | **competitor-research** | Competitor blogs, review platforms, funding data |
-| **content-marketing** | News, blogs for topic ideas; events for timely content |
+| **content-strategy** | News, blogs for topic ideas; events for timely content |
 | **content-strategy** | Industry trends for pillar/cluster planning |
 
 ## Output Format
@@ -76,5 +76,5 @@ Guides selecting and organizing information sources for marketing research: cont
 
 - **keyword-research**: Keyword discovery; research sources inform topics
 - **competitor-research**: Competitor analysis; sources for monitoring
-- **content-marketing**: Content planning; sources for ideation
+- **content-strategy**: Content planning; sources for ideation
 - **content-strategy**: Topic clusters; industry signals for pillars

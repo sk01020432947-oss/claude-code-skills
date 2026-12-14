@@ -12,7 +12,6 @@ permissions:
 
 Autonomous orchestration of multi-agent builds using tmux + Codex with self-healing monitoring.
 
-**Load the senior-engineering skill alongside this one for engineering principles.**
 
 ## Safety Boundaries
 
@@ -32,7 +31,7 @@ A JSON file defining all tasks, their dependencies, files touched, and status.
   "repo": "owner/repo",
   "workdir": "/path/to/worktrees",
   "created": "2026-01-17T00:00:00Z",
-  "model": "gpt-5.2-codex",
+  "model": "codex default (~/.codex/config.toml)",
   "modelTier": "high",
   "phases": [
     {
@@ -96,7 +95,7 @@ cat > "$WORKDIR/manifest.json" << 'EOF'
   "workdir": "WORKDIR_PATH",
   "socket": "SOCKET_PATH",
   "created": "TIMESTAMP",
-  "model": "gpt-5.2-codex",
+  "model": "codex default (~/.codex/config.toml)",
   "modelTier": "high",
   "phases": []
 }
@@ -129,7 +128,7 @@ SOCKET="$WORKDIR/orchestrator.sock"
 # Create session for task
 tmux -S "$SOCKET" new-session -d -s "task-tN"
 
-# Launch Codex (uses gpt-5.2-codex with reasoning_effort=high from ~/.codex/config.toml)
+# Launch Codex (model and reasoning effort come from ~/.codex/config.toml)
 # Note: Model config is in ~/.codex/config.toml, not CLI flag
 tmux -S "$SOCKET" send-keys -t "task-tN" \
   "cd $WORKDIR/task-tN && codex --yolo 'Fix issue #N: DESCRIPTION. Run tests, commit with good message, push to origin.'" Enter
@@ -203,7 +202,7 @@ When a task is stuck, the orchestrator should:
    tmux -S "$SOCKET" kill-session -t "$session"
    tmux -S "$SOCKET" new-session -d -s "$session"
    tmux -S "$SOCKET" send-keys -t "$session" \
-     "cd $WORKDIR/$task_id && codex --model gpt-5.2-codex-high --yolo 'Previous attempt failed with: $(cat error.log | tail -20). Fix the issue and retry.'" Enter
+     "cd $WORKDIR/$task_id && codex --yolo 'Previous attempt failed with: $(cat error.log | tail -20). Fix the issue and retry.'" Enter
    ```
 
 3. **No progress for 20+ mins** → Nudge or restart
@@ -263,7 +262,7 @@ done
 for task in phase1_parallel_batch; do
   tmux -S "$SOCKET" new-session -d -s "task-$id"
   tmux -S "$SOCKET" send-keys -t "task-$id" \
-    "cd $WORKDIR/task-$id && codex --model gpt-5.2-codex-high --yolo '$PROMPT'" Enter
+    "cd $WORKDIR/task-$id && codex --yolo '$PROMPT'" Enter
 done
 ```
 
@@ -364,7 +363,7 @@ rm -rf "$WORKDIR"
 
 ## Tips
 
-1. **Always use GPT-5.2-codex high** for complex work: `--model gpt-5.2-codex-high`
+1. **Use the model set in `~/.codex/config.toml`**; do not hardcode a model name
 2. **Clear prompts** — Include issue number, description, expected outcome, test instructions
 3. **Atomic commits** — Tell Codex to commit after each logical change
 4. **Push early** — Push to remote branch so progress isn't lost if session dies
@@ -377,7 +376,6 @@ rm -rf "$WORKDIR"
 
 ## Integration with Other Skills
 
-- **senior-engineering**: Load for build principles and quality gates
 - **coding-agent**: Reference for Codex CLI patterns
 - **github**: Use for PR creation, issue management
 

@@ -1,6 +1,6 @@
 ---
 name: analog-diary
-description: 어떤 자료든(사진·그림·유튜브·영상·짧은 글·아이디어) 낡은 종이 위 손판화 스탬프 카드로 변환해 일기장 "스쳐가는 일상"에 발행하는 스킬. 카드 하단에 Location/No./Keywords/Year 타자기 메타를 찍고, Documents\analog-diary\diary.html 타임라인에 시간순 등록한다. "그림일기", "아날로그 일기", "스탬프 일기", "판화일기", "일기 카드로 만들어줘" 맥락에서 발동.
+description: 어떤 자료든(사진·그림·유튜브·영상·짧은 글·아이디어) 낡은 종이 위 손판화 스탬프 카드로 변환해 일기장 "스쳐가는 일상"에 발행하는 스킬. 카드 하단에 Location/No./Keywords/Year 타자기 메타를 찍고, Documents/analog-diary/diary.html 타임라인에 시간순 등록한다. "그림일기", "아날로그 일기", "스탬프 일기", "판화일기", "일기 카드로 만들어줘" 맥락에서 발동.
 ---
 
 # analog-diary — 스쳐가는 일상 (구명 판화일기)
@@ -10,9 +10,9 @@ description: 어떤 자료든(사진·그림·유튜브·영상·짧은 글·아
 
 ## 고정 경로
 
-- 일기장 정본: `/Users/kbg1023/Documents\analog-diary\diary.html` (ENTRIES 배열 내장)
-- 카드 이미지: `/Users/kbg1023/Documents\analog-diary\cards\YYYY-MM-DD-NN.png`
-- 아티팩트 URL: `/Users/kbg1023/Documents\analog-diary\artifact-url.txt` — **재발행 시 이 URL 재사용 필수**
+- 일기장 정본: `~/Documents/analog-diary/diary.html` (ENTRIES 배열 내장)
+- 카드 이미지: `~/Documents/analog-diary/cards/YYYY-MM-DD-NN.png`
+- 아티팩트 URL: `~/Documents/analog-diary/artifact-url.txt` — **재발행 시 이 URL 재사용 필수**
 
 ## 화풍 10종 (STYLE 프롬프트 — 항목의 style 키에 따라 선택 주입)
 
@@ -63,7 +63,7 @@ entries에도 style 키를 기록해 카드 배지에 화풍이 표시되게 한
      결과가 `~/.codex/generated_images/`에만 남으면 직접 복사.
    - 대체 경로: `FAL_KEY`가 설정돼 있으면 `[[media-gen-edit]]`(참조)·`[[media-gen-image]]`(t2i),
      유료 규약(cost-preview-confirm·manifest 체크포인트)은 media-gen 내부 규약.
-   - 산출 PNG를 `cards\YYYY-MM-DD-NN.png`로 저장 (NN = 그날의 2자리 순번).
+   - 산출 PNG를 `cards/YYYY-MM-DD-NN.png`로 저장 (NN = 그날의 2자리 순번).
 
 3. **메타 추출 (자동, 질문 금지)**
    - `location`: 내용에서 추정(장소 불명이면 주제어로 대체 — 예: "Kitchen Table", "YouTube · 채널명")
@@ -80,7 +80,7 @@ entries에도 style 키를 기록해 카드 배지에 화풍이 표시되게 한
      {"no":7,"date":"2026-08-28","location":"Da Nang, Vietnam","keywords":["blue door","whitewash","together"],"img":"data:image/jpeg;base64,...","source":"photo","note":""}
      ```
    - **img는 data URI로 내장한다**(1200px JPEG q86, 카드당 ~0.5MB) — diary.html 단일 파일로
-     완결되어 로컬·아티팩트 계약이 같아진다. 원본 PNG는 `cards\`에 아카이브.
+     완결되어 로컬·아티팩트 계약이 같아진다. 원본 PNG는 `cards/`에 아카이브.
    - 정렬은 뷰어가 date 내림차순으로 처리하므로 append만 하면 된다.
    - 샘플 카드(no:0)는 첫 실제 카드 등록 시 entries에서 제거한다.
    - JSON 안의 `</`는 `<\/`로 이스케이프 유지.

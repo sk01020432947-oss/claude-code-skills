@@ -1,6 +1,6 @@
 ---
 name: church-social-post
-description: Write a platform-ready social media post for your church. Provide a topic, event, or scripture. Get back captions for Facebook, Instagram, and Twitter with image suggestions. Optimized for each platform.
+description: Write a platform-ready social media post for your church. Provide a topic, event, or scripture. Get back captions for Facebook, Instagram, and Twitter with image suggestions. Optimized for each platform. 한국 교회는 인스타그램·카카오톡 채널·네이버 밴드·페이스북 기준으로 쓴다. 설교·글 한 편을 여러 채널용으로 나누는 일은 source-to-channels.
 ---
 
 # Church Social Media Post
